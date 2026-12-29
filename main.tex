@@ -1159,14 +1159,24 @@ samples. The program does not establish tracking, measure differentiation,
 convergence of rescalings, the right-period lemma or the limiting
 averaging argument. These are proved above.
 
+\paragraph{Formalization.}
+The Stage-1 Lean 4 companion proves Lemmas~\ref{lem:period},
+\ref{lem:left} and~\ref{lem:lift} under additional chart and geometric
+hypotheses. It verifies parts of the rigidity argument but does not
+prove the classification. Nine prerequisites remain outside its scope.
+They concern exponential charts, homogeneous scales, boundary tracking,
+measure differentiation and rescaling, the eigenline limit, fiber
+geometry, quotient iteration, smooth BCH integration and Riemannian
+metrics.
+
 \paragraph{Author contributions and use of AI.}
-Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.
 
 \begin{thebibliography}{10}
 \bibitem{Aus}
 T.~Austin,
-\DOI{10.1017/etds.2012.113}{Amenable groups with very poor compression
-into Lebesgue spaces}, Ergodic Theory Dynam. Systems \textbf{33} (2013),
+\DOI{10.1017/etds.2012.113}{Equidistribution of joinings under off-diagonal
+polynomial flows of nilpotent Lie groups}, Ergodic Theory Dynam. Systems \textbf{33} (2013),
 no.~6, 1667--1708.
 
 \bibitem{CP}
@@ -1217,8 +1227,8 @@ Geom. Topol. \textbf{18} (2014), no.~2, 831--872.
 
 \bibitem{Xie15}
 X.~Xie,
-\href{https://arxiv.org/abs/1308.3026}{Quasiisometries of negatively curved
+\DOI{10.1112/jtopol/jtu023}{Quasiisometries of negatively curved
 homogeneous manifolds associated with Heisenberg groups},
-arXiv:1308.3026 (2013).
+J. Topol. \textbf{8} (2015), no.~1, 247--266.
 \end{thebibliography}
 \end{document}
