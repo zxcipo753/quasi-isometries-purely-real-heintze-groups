@@ -1,0 +1,35 @@
+{
+  "title": "Quasi-Isometries of Purely Real Heintze Groups",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-29",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "description": "We prove that two purely real Heintze groups are quasi-isometric if and only if they are isomorphic. From a quasi-isometry we construct a Lie algebra isomorphism of the nilpotent factors intertwining the expanding derivations up to a positive scalar. We first rescale the boundary map at a point of positive volume density. In a further limit, exact increments along one eigenline give equivariance under its normal closure. Averaging in the center of each recovered subgroup lifts quotient symmetries while preserving both brackets and Jordan chains.",
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "language": "eng",
+  "keywords": [
+    "Heintze groups",
+    "quasi-isometry",
+    "nilpotent Lie groups",
+    "homogeneous quasidistances",
+    "expanding derivations"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/quasi-isometries-purely-real-heintze-groups",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}
