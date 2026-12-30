@@ -3,7 +3,7 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-29",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "creators": [
     {
       "name": "Peng, Qian",
@@ -14,7 +14,7 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "We prove that two purely real Heintze groups are quasi-isometric if and only if they are isomorphic. From a quasi-isometry we construct a Lie algebra isomorphism of the nilpotent factors intertwining the expanding derivations up to a positive scalar. We first rescale the boundary map at a point of positive volume density. In a further limit, exact increments along one eigenline give equivariance under its normal closure. Averaging in the center of each recovered subgroup lifts quotient symmetries while preserving both brackets and Jordan chains. The Stage-1 Lean 4 companion proves the right-period, left-translation and lifting implications under explicit hypotheses and verifies parts of the rigidity argument, with nine analytic prerequisites in Lie theory, measure theory and Riemannian geometry remaining outside its scope.",
+  "description": "Two purely real Heintze groups are quasi-isometric if and only if they are isomorphic. A single isomorphism of their nilpotent Lie algebras intertwines the expanding derivations up to positive time change, including their nilpotent parts. For homogeneous boundary gauges with convex logarithmic balls, an equivariant isomorphism can be chosen with the same two Lipschitz bounds as the given bilipschitz equivalence. Convexity along suitable affine sections suffices. Without this restriction the optimal distortion can increase for homogeneous distances, and the ratio can be unbounded for homogeneous quasidistances on a fixed abelian group as the quasi-triangle constants grow. Applications include the internal classification of focal hyperbolic locally compact groups and a classification of nonunimodular horospherical products with purely real factors.",
   "license": "cc-by-4.0",
   "access_right": "open",
   "language": "eng",

@@ -3,9 +3,9 @@
 Qian Peng and Peiwei Wu · December 29, 2026  
 Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
-[Read the paper](main.pdf) · [LaTeX source](main.tex) · [Companion computations](verify.py) · [Citation](CITATION.cff)
+[LaTeX source](main.tex) · [Companion computations](verify.py) · [Citation](CITATION.cff)
 
-[Zenodo concept DOI](https://doi.org/10.5281/zenodo.25758367) · [Archived v1.0.1 manuscript](https://doi.org/10.5281/zenodo.25759425)
+[Zenodo concept DOI](https://doi.org/10.5281/zenodo.25758367) · [Archived manuscript and Stage-1 companion](https://doi.org/10.5281/zenodo.25763933)
 
 ## Main result
 
@@ -19,18 +19,22 @@ are quasi-isometric if and only if they are isomorphic as Lie groups. Equivalent
 
 This is the classification in [Cornulier’s Conjectures 19.4 and 19.88](https://doi.org/10.1017/9781108332675.020).
 
+The boundary theorem works at fixed scales. An onto map with bounds $\alpha d(x,y)\le d'(F(x),F(y))\le\beta d(x,y)$, where $0<\alpha\le\beta$, can be replaced by a dilation-equivariant isomorphism. The isomorphism retains both bounds if the logarithms of the closed unit balls have convex sections parallel to the centers of proper dilation-invariant ideals. Convex logarithmic balls suffice. Under equal traces, the same conclusion follows from the two bounds on a Borel set of positive Haar measure.
+
+For arbitrary gauges Section 8 bounds the possible loss using the convex hulls of the logarithmic balls. Proposition 10.1 gives homogeneous distances for which restricting to equivariant isomorphisms strictly increases optimal distortion. For homogeneous quasidistances the ratio can be arbitrarily large on a fixed abelian group as the quasi-triangle constants grow. For diagonalizable abelian dilations the set of distinct weights and a common quasi-triangle bound control the ratio independently of the weight multiplicities.
+
 ## Reading the proof
 
-Sections 1–3 construct a bilipschitz boundary map at a point of positive volume density. Sections 4–5 turn an exact increment along one eigenline into equivariance under its normal closure. Sections 6–8 lift quotient symmetries by averaging and complete the induction. Each step keeps the action on the previously identified subgroup.
+Sections 1–3 construct a bilipschitz boundary map by rescaling at a point of positive volume density when the normalized trace exceeds one. Trace one gives a line. Sections 4–5 turn an exact increment along one eigenline into equivariance under its normal closure. Sections 6–8 lift quotient symmetries by averaging and complete the induction. Each step keeps the action on the previously identified subgroup. Averaging logarithmic displacements for the map and its inverse gives the two bounds simultaneously. Section 8 also treats tangents in the first directions, expanding flows with rotations, the internal classification of focal hyperbolic locally compact groups and nonunimodular horospherical products with purely real factors.
 
-Sections 9–10 illustrate why the same linear map must respect the Lie bracket and the derivation. Two 19-dimensional nilpotent algebras carry identical derivation matrices, yet the determinants of their bracket pencils have disjoint cross-ratio orbits. A step-six example shows how conjugation enters the averaging formula.
+Sections 9–10 illustrate why the same linear map must respect the Lie bracket and the derivation. Two 19-dimensional nilpotent algebras carry identical derivation matrices, yet the determinants of their bracket pencils have disjoint cross-ratio orbits. For the general pencil in Section 9 one must also keep the image of the central nilpotent part as a marked point when that image is nonzero. A step-six example shows how conjugation enters the averaging formula.
 
 ## Reproduce the computations
 
 Run the following from the repository root with Python 3.8 or later. The script uses only the standard library.
 
 ```sh
-python3 -B verify.py
+python3 -B -W error verify.py
 ```
 
 | Model | What the program checks |
@@ -42,30 +46,9 @@ python3 -B verify.py
 
 The checks use exact integer and rational arithmetic. The degree bound makes the determinant comparisons polynomial identities for the three pencils, and the basis comparisons extend by bilinearity. The remaining sampled identities provide finite tests. The analytic proof of tracking, measure differentiation, convergence of rescalings, the right-period lemma and limiting averaging is in the paper. The program does not formally verify the theorem.
 
-## Stage-1 Lean 4 companion
+## Earlier archived formalization
 
-The companion proves the right-period and left-translation lemmas under explicit chart hypotheses and the lifting lemma under additional geometric hypotheses. The eigenline lemma and the classification are only partially formalized. Nine prerequisites remain in the analytic proof, including the construction of the boundary map and the passage from quotient limits to an equivariant map on the full group. See `SCOPE.md` and `verification.json` inside the archive for the assumptions and `coverage.tsv` for the printed statements.
-
-The separate archive is `Heintze-lean4-stage1-v102.tar.gz`. Its SHA-256 is
-
-```text
-2f5fc418d3a6ba4f49ef61cfa27d59a84af454b25757c2a34065987a4a60b00f
-```
-
-Place the archive beside `main.tex` and run the following from that directory with Python 3.13 or newer. The Python check verifies the archive before extraction. Use a fresh directory because the archive has no enclosing folder.
-
-```sh
-set -eu
-python3 -c 'import hashlib, pathlib, sys
-p = pathlib.Path("Heintze-lean4-stage1-v102.tar.gz")
-if hashlib.sha256(p.read_bytes()).hexdigest() != "2f5fc418d3a6ba4f49ef61cfa27d59a84af454b25757c2a34065987a4a60b00f":
-    sys.exit("Archive checksum mismatch")'
-mkdir heintze-stage1
-python3 -m tarfile --filter data -e Heintze-lean4-stage1-v102.tar.gz heintze-stage1
-(cd heintze-stage1 && sh check_bundle.sh ../main.tex)
-```
-
-The extraction root contains the library entry point `Heintze.lean`, the modules in `Heintze/`, both archived log directories, the compressed export and the offline checker. The checker accepts the exact v1.0.1 or v1.0.2 TeX source. It compares the saved runs and audits the export with Python. It does not repeat the kernel checks.
+This analytic revision does not bundle a Lean~4 archive. The [earlier deposit](https://doi.org/10.5281/zenodo.25763933) includes a separately archived Stage-1 Lean~4 companion proving the period and translation implications under explicit chart hypotheses and an existence form of the lifting lemma under additional geometric hypotheses; the simultaneous bounds, corollaries, marked-pencil classification, and distortion results here are proved analytically in the paper.
 
 ## Build and file integrity
 
@@ -76,7 +59,7 @@ shasum -a 256 -c SHA256SUMS.txt
 SOURCE_DATE_EPOCH=1798502400 tectonic -X compile main.tex
 ```
 
-The manifest covers the PDF, TeX source, Python program, README and citation file. The [Zenodo metadata](.zenodo.json) is maintained separately.
+The manifest covers `CITATION.cff`, `README.md`, `main.pdf`, `main.tex`, and `verify.py`. Build the PDF from this source. The archived PDF corresponds to the earlier text.
 
 ## Citation and license
 
