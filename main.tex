@@ -2268,6 +2268,25 @@ The sum bounds $\rho'(Ax,B_0w)$. The inverse of \eqref{eq:normal}
 has the same form, with linear part $\Phi^{-1}$. Thus $\Phi$ and
 its inverse have upper bounds $3\beta$ and $3/\alpha$, as claimed.
 
+\section*{Formalization}
+The Lean 4 proofs cover part of the argument. In global exponential
+coordinates, with the group laws given by finite Lie expressions and
+the dilations identified with the prescribed flows, a boundary
+homeomorphism satisfying \eqref{eq:10} yields the Lie algebra isomorphism
+and the unique speed for nontrivial factors. The passage from an
+arbitrary quasi-isometry to this homeomorphism remains outside the
+formalization. Integration assumes smooth global coordinates and the
+semidirect product laws. The metric implication is proved for
+Riemannian Lie groups with left-invariant norms.
+
+For the boundary theorem, retaining both constants in Lean requires
+the section condition for every proper invariant ideal. The reduction
+to the stated flag remains analytic. In Corollary~\ref{cor:positive}
+the dimension argument stops at a bilipschitz embedding with closed
+image. The formal proofs include the interval arithmetic of
+Proposition~\ref{prop:arithmetic}. They do not construct the
+quasidistances realizing the prescribed distortions.
+
 \section*{Scope of the companion computations}
 The companion program \texttt{verify.py} uses exact integer and rational
 arithmetic, including finite matrix exponentials and logarithms.
@@ -2288,7 +2307,7 @@ convergence of rescalings, the right-period lemma, the limiting
 averaging argument or the distortion results. The proofs are analytic.
 
 \paragraph{Author contributions and use of AI.}
-Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.
 
 \begin{thebibliography}{10}
 \bibitem{Ass}

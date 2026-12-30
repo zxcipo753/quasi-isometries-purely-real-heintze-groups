@@ -496,6 +496,8 @@ def test_profile_recursion():
 
 
 if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit("Run verification without Python optimization (-O or -OO).")
     test_heights()
     test_pencils()
     test_averaging()

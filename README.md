@@ -5,7 +5,7 @@ Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
 [Manuscript source](main.tex) · [Companion computations](verify.py) · [Citation](CITATION.cff)
 
-[Zenodo record for all versions](https://doi.org/10.5281/zenodo.25758367) · [Preceding public text](https://doi.org/10.5281/zenodo.25777185)
+[Zenodo record for all versions](https://doi.org/10.5281/zenodo.25758367) · [Preceding public text](https://doi.org/10.5281/zenodo.25797853)
 
 ## Classification
 
@@ -46,7 +46,7 @@ Sections 9–10 give a family of marked bracket pencils, a shear that survives r
 Run with Python 3.8 or later and the standard library.
 
 ~~~sh
-OMP_NUM_THREADS=1 python3 -B -W error verify.py
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 -IB -W error verify.py
 ~~~
 
 | Model | Exact checks |
@@ -57,16 +57,26 @@ OMP_NUM_THREADS=1 python3 -B -W error verify.py
 | Step-six group | 49 endpoint pairs with four translates, both fiber identities on generators, adjoint transport, forward and inverse log displacements, finite averages and three conjugations of shrinking inputs. |
 | Distortion profiles | 408 radial samples and 1,058 comparisons in five finite shift models, two remote test points and one five-interval identity. |
 
-The determinant tests prove polynomial identities for the three examples by the degree bound. The basis comparisons extend by bilinearity. The other tests are finite checks. The classification, the construction of separated increments, the triangle inequalities and the optimality statements are proved analytically in the paper. This text uses no formal proof archive.
+The determinant tests prove polynomial identities for the three examples by the degree bound. The basis comparisons extend by bilinearity. The other tests are finite checks. The classification, the construction of separated increments, the triangle inequalities and the optimality statements are proved analytically in the paper.
+
+## Lean 4 formalization
+
+The Stage-1 archive `Heintze-lean4-stage1-v112.tar.gz` accompanies this revision. It preserves the source and recorded checks for the [preceding manuscript](https://github.com/zxcipo753/quasi-isometries-purely-real-heintze-groups/blob/627059984b0220b5d6b7cd2a2a7c389820f059b3/main.tex). Its scope index applies to both texts. See `SCOPE.md` in the archive for each statement and the 17 outstanding prerequisites.
+
+The forward implication starts with a boundary homeomorphism satisfying (10) in compatible exponential coordinates. Deriving this map from an arbitrary quasi-isometry remains outside the formalization. Integration assumes smooth global charts and the product formulas. The metric implication uses Riemannian Lie groups with left-invariant tangent norms. For sharp boundary bounds the proof tests every proper invariant ideal. The reduction to the canonical flag and surjectivity in the dimension branch of Corollary 8.2 remain analytic. The archive covers a four-block pencil calculation, interval arithmetic and conditional comparisons of profiles. It does not establish the general marked classification, the two-weight criterion or realization of distortion pairs.
 
 ## Build and file integrity
 
 ~~~sh
 shasum -a 256 -c SHA256SUMS.txt
-SOURCE_DATE_EPOCH=1798502400 tectonic -X compile main.tex
+SOURCE_DATE_EPOCH=0 tectonic --only-cached -Z deterministic-mode main.tex
 ~~~
 
-The manifest covers the citation file, this README, the PDF, the manuscript source and the companion program. Build the paper from the manuscript source to read the revision. The preceding public text predates the two-weight classification.
+The manifest covers the citation file, this README, the PDF, the manuscript source and the companion program. The Lean archive has its own manifest.
+
+## Author contributions and use of AI
+
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.
 
 ## Citation and license
 
