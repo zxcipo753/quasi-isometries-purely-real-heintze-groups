@@ -312,6 +312,21 @@ def test_averaging():
     def displ(g, h):
         return times(inv(g), h)
 
+    def log_tail(g):
+        # Invert v = integral_0^1 exp(s*x*M) w ds + (a*b/2) E_5.
+        x, a, b, v = g
+        w = []
+        for j in range(n):
+            lower = sum(x**(j-i)*w[i]/factorial(j-i+1) for i in range(j))
+            w.append(v[j] - lower - F(a*b, 2)*top[j])
+        return tuple(w)
+
+    def inverse_shear(fn):
+        def inverse(g):
+            x, a, b, v = g
+            return x, a, b, diff(v, fn((x, a, b, mul(0, first)))[3])
+        return inverse
+
     def dilation(r, g):
         x, a, b, v = g
         return (r**2*x, r**5*a, r**6*b, tuple(r**(1+2*j)*v[j] for j in range(n)))
@@ -343,6 +358,8 @@ def test_averaging():
     shifts = [samples[i] for i in (0, 2, 3, 5)]
     translated = [translate(shifted, k) for k in shifts]
     avg = average(translated)
+    inverses = [inverse_shear(fn) for fn in translated]
+    inv_avg = inverse_shear(avg)
     failed_without_adjoint = 0
     for g, h in product(samples, repeat=2):
         check(times(g, inv(g)) == e == times(inv(g), g), "inverse")
@@ -367,6 +384,12 @@ def test_averaging():
                       "integrated displacement bound")
         check(displ(base, displ(avg(g), avg(h)))[3] ==
               mul(F(1, len(shifts)), plus(*corrections)), "affine average")
+        for fn, fn_inv in zip(translated + [avg], inverses + [inv_avg]):
+            check(fn(fn_inv(g)) == fn_inv(fn(g)) == g, "two-sided inverse")
+        for maps, mean in ((translated, avg), (inverses, inv_avg)):
+            logs = [log_tail(displ(fn(g), fn(h))) for fn in maps]
+            check(log_tail(displ(mean(g), mean(h))) ==
+                  mul(F(1, len(maps)), plus(*logs)), "log displacement (30)")
         rhs = average([translate(shifted, times(k, g)) for k in shifts])
         check(translate(avg, g)(h) == rhs(h), "translation of average (32)")
         for i in (a0, b0):
@@ -384,9 +407,99 @@ def test_averaging():
     print("PASS  dropping Ad fails on %d translated edges" % failed_without_adjoint)
 
 
+def test_profiles():
+    """Rational tests of the two radial constructions, independent of a curve."""
+    count = 0
+    for gamma in (F(1, 1000), F(1, 3), F(3, 4)):
+        a = gamma / 16
+        radii = (0, gamma/4, gamma/2, gamma, 1, 2, 3, 4, 8, 12, 13, 25)
+        for s, t, q in product(radii, radii, (F(0), F(1, 2), F(3, 4), F(1))):
+            if abs(s-t) > 1 or (q >= F(1, 2) and s+t < gamma):
+                continue
+            P = min(1, 2*s/gamma, max(3-s, 0))
+            Q = min(1, max(F(12-t)/8, 0))
+            H = max(1-2*t/gamma, 0)*max(2*q-1, 0)
+            check(not P or Q == 1, "outer plateau")
+            check(not H or P == 1, "vertical peak")
+            for M in (F(101, 100), F(2), F(100)):
+                eta = min(F(1, 13), (M-1)/2)
+                src = max(eta*s, 1+(M-1)*P)
+                dst = max(eta*(t+1), 1+(M-1)*Q+(M*M-M)*H)
+                check(src <= dst <= M*src, "quasidistance shear")
+            for eps in (F(1, 21), F(1, 10000)):
+                src = max(eps*s, 1+eps*a*P)
+                dst = max(eps*t, 1+eps*(2*Q-1+a*H))
+                check((1-eps)*src <= dst <= (1+eps)*src, "distance shear")
+            count += 1
+    print("PASS  %d normalized profile samples and both shear bounds" % count)
+
+
+def test_profile_recursion():
+    """Test propagation and remote tests on finite sets of shifts only."""
+    cases = [(2, F(2), F(1)), (2, F(2), F(2)), (3, F(2), F(4)),
+             (4, F(3, 2), F(9, 4)), (5, F(5, 4), F(2))]
+    count = 0
+    for n, M, H in cases:
+        L, k = M*H*H, 2*n-3
+        check(1 <= H <= M**(n-1), "profile caps")
+        shifts = {F(1), 1-F(1, 2*n)}
+        C = [{F(0)}]
+        for _ in range(n-2):
+            C.append({x+v-w for x in C[-1] for v in shifts for w in shifts})
+        offsets = {x-v for x in C[-1] for v in shifts}
+        d_min = min(map(abs, offsets))
+        check(d_min > 0, "signed separation")
+        R1 = L*(k+2)+1
+        R2 = R1*(1+max(2*L, 2*(k+2)/d_min))
+        Y = {R1, R2}
+        U = [base | {y-v+x for y in Y for v in shifts for x in base} for base in C]
+        E = [Y] + [{u+v for u in level for v in shifts} for level in U]
+        for j, level in enumerate(U):
+            check({y-v for y in E[j] for v in shifts} <= level, "reverse propagation")
+        D = 4*M*H/min(1, d_min)
+
+        def profile(levels, cap):
+            weights = {}
+            for j, level in enumerate(levels):
+                for x in level:
+                    weights[x] = min(weights.get(x, cap), M**j)
+            # Scale the lower envelope by D only in its distance term.
+            def value(u):
+                return min(cap, min(a+D*abs(u-x) for x, a in weights.items()))
+            return value
+
+        f, g = profile(U, H), profile(E, M*H)
+        check(f(F(0)) == 1 and g(F(0)) == M*H, "height at zero")
+        check(all(g(y) == 1 for y in Y), "remote minima")
+        centers = set().union(*U, *E)
+        for u in {x+z/D for x in centers for z in (F(0), F(1, 2), -H, H)}:
+            a = f(u)
+            if a < H and abs(u) > k+2:
+                check(any(d_min/2 <= abs(u-y) <= k+2 for y in Y), "remote annuli")
+            for v in shifts:
+                check(a <= g(u+v) <= M*a, "propagation")
+                count += 1
+        # Probe inverse scalar maps at every center, including each remote dip.
+        scales = {x/y for x in centers for y in Y} | {F(-1), F(1), 1/L, L}
+        for c in scales:
+            if 1/L <= abs(c) <= L:
+                check(max(f(c*y) for y in Y) == H, "two remote tests")
+    print("PASS  %d comparisons in five finite shift models" % count)
+
+    # Three equal intervals telescope when 3**p = 2.
+    balance = [F(0)]*4
+    for i, j, signed_weight in [(0, 1, 1), (1, 2, 1), (2, 3, 1),
+                                (0, 3, F(-1, 2)), (0, 3, F(-1, 2))]:
+        balance[i] -= signed_weight
+        balance[j] += signed_weight
+    check(not any(balance), "five normalized intervals")
+
+
 if __name__ == "__main__":
     test_heights()
     test_pencils()
     test_averaging()
+    test_profiles()
+    test_profile_recursion()
     print("PASS (finite exact models only)")
 
