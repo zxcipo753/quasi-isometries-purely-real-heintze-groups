@@ -32,34 +32,32 @@
 
 \begin{abstract}
 Two purely real Heintze groups are quasi-isometric if and only if
-they are isomorphic. A single isomorphism of their nilpotent Lie
-algebras intertwines the expanding derivations, including their
-nilpotent parts, up to a positive change of speed. On the parabolic
-boundaries a bilipschitz equivalence can be replaced by a
-dilation-equivariant isomorphism with the same two bounds when the
-homogeneous balls at the identity are convex in exponential coordinates.
-We extend increments along an eigenline to translations by its normal
-closure, then lift quotient symmetries by averaging displacements of
-the map and its inverse. For diagonalizable dilations of weights
-$1,b$ with $b>1$, both bounds can be retained for all homogeneous
-distances precisely when the first layer generates the algebra or
-its intersection with the center has dimension at most $b$. The same
-criterion holds for homogeneous quasidistances. For the latter,
-even with weights $1,2$, we realize every pair of optimal distortions
-$1<M\le L<\infty$ for bilipschitz equivalences and dilation-equivariant
-isomorphisms, respectively, by homogeneous quasidistances on abelian
-groups of varying dimension.
+they are isomorphic. A single isomorphism of the nilpotent Lie
+algebras intertwines the derivations, including their nilpotent
+parts, up to a positive rescaling of time. At fixed scales a
+bilipschitz equivalence of the parabolic boundaries yields a
+dilation-equivariant isomorphism.
+We extend equivariance along eigenlines to their normal closures
+and lift quotient translations by averaging logarithmic displacements
+of the map and its inverse. Convexity of suitable sections of the
+logarithmic unit balls suffices to retain both bounds. For diagonalizable
+dilations of weights $1,b$ with $b>1$, both bounds can be retained
+for all homogeneous distances or quasidistances precisely when the
+first layer generates the algebra or its intersection with the center
+has dimension at most $b$.
 \end{abstract}
 
 \section*{Introduction}
 
 How much of an expanding flow on a nilpotent Lie group can one read
 from the large-scale geometry of the corresponding semidirect product?
-Changing the speed of the flow by a positive constant simply changes the
-height coordinate. For a purely real flow this is the only ambiguity
+Multiplying the generator of the flow by a positive constant changes
+the unit of height. For a purely real flow this is the only ambiguity
 up to a change of nilpotent coordinates. This gives the classification
 formulated in \cite[Conjectures 19.4 and 19.88]{Cor}.
 
+\begingroup
+\spaceskip=.33em plus .15em minus .12em
 \begin{mainthm}
 For $i=1,2$, let $N_i$ be a finite-dimensional simply connected
 nilpotent real Lie group with Lie algebra $\mathfrak n_i$, and let
@@ -84,136 +82,186 @@ following conditions are equivalent.
 If both nilpotent groups are nontrivial, $c$ is the ratio of the least
 eigenvalue of $D_1$ to that of $D_2$.
 \end{mainthm}
+\endgroup
 
-The main step is a statement about the nilpotent groups themselves.
-For fixed homogeneous scales, one can pass from a bilipschitz map to an
-isomorphism without increasing either Lipschitz constant when the
-balls at the identity are convex in logarithmic coordinates. We give
-the precise statement in Section~\ref{sec:scales}. Section~\ref{sec:finish}
-also gives the classification for expanding flows with rotations,
-the internal classification of focal hyperbolic locally compact groups,
-and an application to nonunimodular horospherical products.
+The difficulty in proving \textup{(ii)} from \textup{(i)} is that
+a \emph{single} map must preserve the bracket and intertwine the
+full derivations. On the abelian plane the identity and a Jordan
+block of eigenvalue one agree on the first axis and on the quotient.
+Neither action records the off-diagonal entry $te^t$ of the second flow.
 
-There is a sharp obstruction to retaining the bounds even on
-$\mathbb R^d\times\mathbb R$ with dilations $(x,t)\mapsto(rx,r^bt)$,
-$b>1$. For $d\le b$ the two bounds can always be retained. For
-$d>b$ a shear can move every vertical increment a definite fraction
-of its length off the vertical axis. The resulting loss in optimal
-distortion can be arbitrarily large for homogeneous quasidistances.
-The first dimension admitting a loss is precisely the embedding
-dimension of a snowflaked line. Propositions~\ref{prop:loss}
-and~\ref{prop:metric} give the same criterion for quasidistances
-and distances for diagonalizable dilations with two weights. A strict gap occurs
-even for distances arbitrarily close to one another.
-For quasidistances, Propositions~\ref{prop:range}
-and~\ref{prop:arithmetic} show that the
-unrestricted optimum can approach one while the equivariant
-optimum tends to infinity, even for weights $1,2$ in varying
-dimension. The sharp comparison at a fixed $b$ is governed by
-linear relations among normalized increments on the line.
+The missing term can lie in a bracket direction. Consider the pair
+of five-dimensional Heintze groups in \cite{KLG} with $a=2$.
+The nilpotent algebra is
+$\mathfrak h_3\oplus\mathbb R T$, with sole bracket $[X,Y]=Z$
+up to skew-symmetry. The two derivations $D_\varepsilon$,
+$\varepsilon\in\{0,1\}$, act as the identity on $X,Y$ and satisfy
+$D_\varepsilon Z=2Z$ and
+$D_\varepsilon T=2T+\varepsilon Z$. They agree on the Heisenberg
+ideal and on the quotient by it. Yet $e^{tD_1}T=e^{2t}(T+tZ)$,
+whereas $e^{tD_0}T=e^{2t}T$. Here the Jordan form distinguishes
+the two flows. When an independent generator and a bracket have
+the same weight, even the full Jordan form can leave the position
+of the bracket undetermined. In Section~\ref{sec:pencil} we vary
+the bracket while keeping the derivation matrix fixed.
 
-The conclusion concerns the existence of an isomorphism. Even a
-bilipschitz boundary map commuting with every dilation can be nonlinear.
+At fixed scales a bilipschitz equivalence of the parabolic boundaries
+yields a dilation-equivariant isomorphism (Section~\ref{sec:scales}).
+Even a map commuting with all dilations can itself be nonlinear.
 On the abelian plane with gauge $\max(|u|,|w|^{1/2})$, consider
 \[
   (u,w)\longmapsto (u+\sqrt{|w|},w).
 \]
 The inequality $|\sqrt{|w|}-\sqrt{|\widetilde w|}|\le
 |w-\widetilde w|^{1/2}$ controls both this map and its inverse.
-Its increments on the $u$-lines are exact translations, yet the shear
-persists at every scale about the origin.
+Rescaling at the origin leaves the shear unchanged. Yet adding $t$
+to $u$ adds precisely $t$ to the first coordinate of the image,
+independently of the base point. This suggests looking first for
+such exact increments along an eigenline.
 
-\paragraph{Prior work.}
+\paragraph{Earlier work.}
 Pansu \cite[Corollary~12.4]{Pan} proved the Carnot-type case and
 referred to Hamenst\"adt's dissertation \cite{Ham} for the general
-case. Cornulier records just before \cite[Conjecture~19.88]{Cor}
-that Hamenst\"adt stated the classification as a theorem and later
+case. As Cornulier records just before \cite[Conjecture~19.88]{Cor},
+Hamenst\"adt stated the classification as a theorem and later
 recommended treating it as a conjecture. It also appears as
 Conjecture~H3 in \cite{KLG}.
-Xie \cite[Corollary~1.3]{Xie14} established the classification when the
-nilradical is abelian, using real-part Jordan forms even for nonreal
-spectrum, and classified the Heisenberg case for diagonalizable derivations in
-\cite[Theorem~1.2]{Xie15}.
-Carrasco Piaggio \cite[Theorem~1.1 and Corollary~1.9]{CP} used Orlicz cohomology to distinguish
-Carnot type from non-Carnot type and to detect a distinguished
-boundary foliation in the latter case. For a non-Carnot-type group
-his theorem fixes the distinguished point for every self
-quasi-isometry. Carrasco Piaggio and Sequeira
-\cite[Theorems~1.1 and~1.3]{CPS} recovered the characteristic polynomial up to rescaling
-of time, and the full Jordan form when the nilpotent groups are
-Heisenberg groups. Kivioja, Le Donne and Nicolussi Golo
-\cite[Proposition~1.5 and Theorem~A]{KLG} describe the reduction to
-bilipschitz equivalence after rescaling. For homogeneous distances
-they show that a bilipschitz equivalence preserves cosets of the
-subgroups generated by generalized weight spaces up to each threshold
-$s\ge1$, as well as cosets of their iterated normalizers.
 
-Dymarz, Fisher and Xie \cite[Theorem~1.9]{DFX} proved the classification
-within the union of the Carnot and Carnot-by-Carnot families. Their
-calculation of conjugation on a fiber for diagonal Heintze pairs
-\cite[Lemma~5.1]{DFX} is closely related to Section~\ref{sec:fibers},
-where we allow two different groups and arbitrary real Jordan blocks.
-The normal-closure step in Section~\ref{sec:periods} also has a classical
+For abelian nilradicals Xie \cite[Corollary~1.3]{Xie14} obtained
+the classification by real-part Jordan forms, even for nonreal spectrum.
+He also treated diagonalizable derivations on Heisenberg groups
+\cite[Theorem~1.2]{Xie15}. In general, Carrasco Piaggio and Sequeira
+\cite[Theorems~1.1 and~1.3]{CPS} recovered the characteristic
+polynomial up to rescaling of time, and for Heisenberg groups they
+recovered the full Jordan form.
+
+The boundary geometry also detects subgroups. Carrasco Piaggio
+\cite[Theorem~1.1 and Corollary~1.9]{CP} used Orlicz cohomology to
+distinguish Carnot type from non-Carnot type. In the latter case
+every self quasi-isometry fixes the distinguished boundary point
+and preserves a distinguished foliation. Kivioja, Le Donne and
+Nicolussi Golo \cite[Proposition~1.5 and Theorem~A]{KLG} describe
+the reduction to bilipschitz equivalence after rescaling. For
+homogeneous distances they show that, for each $s\ge1$, a
+bilipschitz equivalence preserves cosets of the subgroup generated
+by the generalized weight spaces of weights at most $s$, as well
+as cosets of its iterated normalizers.
+
+Conjugation on a normal subgroup records brackets with vectors
+outside its Lie algebra.
+Dymarz, Fisher and Xie \cite[Theorem~1.9]{DFX} proved the
+classification within the union of the Carnot and Carnot-by-Carnot
+families. Their fiber calculation \cite[Lemma~5.1]{DFX} concerns
+a bilipschitz self-map $F$ of a diagonal Heintze pair which permutes the cosets of
+a connected invariant normal subgroup. If each normalized fiber
+map \mbox{$w\mapsto F(g)^{-1}F(gw)$} is an automorphism of the subgroup,
+these automorphisms coincide and, when $F$ fixes the identity,
+intertwine conjugation by $g$ and by $F(g)$. Section~\ref{sec:fibers}
+derives these identities from left equivariance between two groups
+with arbitrary real Jordan blocks.
+
+\paragraph{Strategy of the proof.}
+The induction takes place on the \emph{original} nilpotent groups.
+At each step a bilipschitz map $F$ between them restricts to an
+isomorphism $\phi$ of a normal subgroup $I$ onto a normal subgroup
+of the target. For all $i\in I$ and all $x$ we have
+$F(ix)=\phi(i)F(x)$ and
+$F(xi)=F(x)\phi(i)$. The next directions come from the quotient
+by $I$. We realize each translation and rescaling used to find
+them on the full groups, where both identities persist with the
+same $\phi$. Thus a later step can recover a Jordan chain whose
+last vector was identified at an earlier step.
+
+To obtain the initial map we normalize the least weights to one
+(Sections~\ref{sec:scales}--\ref{sec:density}). A comparison of
+heights gives control of relative distances on the boundary.
+We then compare the displacement of a short edge with the volume
+of the image of a ball. The edge follows, to first order, the last
+vector of a longest Jordan chain at weight one. When the common
+normalized trace exceeds one, singularity of the image measure
+would force the distributional derivative in this direction to
+vanish, contradicting injectivity. At a point of positive finite
+density we can rescale both groups by the same factor. Trace one
+gives a line.
+
+At a suitable base point, a further limit has exact \emph{right}
+increments along a prescribed eigenline of least weight
+(Section~\ref{sec:line}). The line need not be normal. In
+Section~\ref{sec:periods} we conjugate arbitrarily short edges by
+large powers of a period to show that the right periods of a
+uniformly continuous vector-valued function form a normal subgroup. This has a
 representation-theoretic analogue in Austin's nilpotent Mautner
-phenomenon \cite[Corollary~5.2]{Aus}.
+phenomenon \cite[Corollary~5.2]{Aus}. Passing through the central
+quotients of the target gives equivariance under \emph{left}
+translations by the entire normal closure of the line.
 
-The remaining compatibility issue is visible already in two simple
-situations. A Jordan chain can begin in a quotient and end in the
-ideal being divided out. Also, a bracket and an independent generator
-can have the same weight. In the first situation, separate identifications
-of the ideal and the quotient lose the extension data. In the second,
-even the full Jordan form may fail to distinguish the groups.
-Sections~\ref{sec:pencil} and~\ref{sec:limits} give explicit examples.
+A quotient homomorphism need not lift to a homomorphism. We lift
+the translation symmetries of the quotient map
+(Sections~\ref{sec:fibers} and~\ref{sec:lift}). Two
+lifts with the same fiber identities differ by a shift in the center
+of the image subgroup. Ambient conjugation can act nontrivially on it.
+Once the adjoint action transports the shift at the first endpoint
+of an edge to the second, the logarithm of the displacement is
+affine in the shifts. We can therefore average the lifts. The
+inverse shifts have the opposite sign and are carried back by
+the differential of $\phi^{-1}$. Averaging inverse displacements
+therefore gives the lower bound. Section~\ref{sec:finish} completes
+the induction and restores the height parameter.
 
-\paragraph{Strategy.}
-At each stage we have a map on the entire nilpotent group and an
-isomorphism on a normal subgroup. The map intertwines both left
-and right multiplication on this subgroup. This is what lets us
-change the map on the quotient without losing an already identified
-bracket or the end of a Jordan chain.
-Sections~\ref{sec:scales}--\ref{sec:density} construct the required
-bilipschitz map directly. After normalizing the least weights, we
-compare the displacement of a short edge with the volume of the
-image of a ball. When the normalized trace exceeds one, a
-distributional derivative along the end of a Jordan chain prevents
-the image volume from being purely singular.
+\paragraph{Optimal distortion.}
+Convexity of the logarithmic balls at the identity ensures that
+averaging preserves both bounds. Only certain sections parallel to
+the fiber centers enter the proof.
+Section~\ref{sec:limits} treats the possible loss without convexity. On
+$\mathbb R^d\times\mathbb R$ with dilations $(x,t)\mapsto(rx,r^bt)$,
+$b>1$, both bounds can always be retained for $d\le b$. For $d>b$
+a shear can move every vertical increment a definite fraction of its
+length off the vertical axis. The first such dimension is the least
+Euclidean embedding dimension of the line with distance $|s-t|^{1/b}$.
 
-The first direction along which we can differentiate need not span
-an ideal. Section~\ref{sec:line} gives a rule for \emph{right}
-increments along one eigenline, valid at every base point of a
-limiting map. In Section~\ref{sec:periods} large conjugations of
-arbitrarily short edges extend right periods of a uniformly
-continuous function to the normal closure of the line. Removing one
-central layer of the target at a time then gives equivariance for
-\emph{left} translations by this whole normal closure.
+For diagonalizable dilations of weights $1,b$, both bounds can be
+retained for every pair of homogeneous distances precisely when
+the first layer generates the algebra or its intersection with the
+center has dimension at most $b$. The same criterion holds for
+quasidistances (Propositions~\ref{prop:loss} and~\ref{prop:metric}).
+A strict gap between the optimal distortions occurs even for
+distances arbitrarily close to one another. For quasidistances on
+abelian groups, relations among normalized increments on the line
+govern the sharp comparison at fixed $b$ as the dimension varies.
+Already for weights $1,2$ every pair $1<M\le L<\infty$ occurs,
+where $M$ is the optimum over all bilipschitz equivalences and $L$
+the optimum over dilation-equivariant isomorphisms
+(Propositions~\ref{prop:range} and~\ref{prop:arithmetic}). Thus $M$
+can tend to one while $L$ tends to infinity. In fixed dimension
+Proposition~\ref{prop:dimension} bounds $L$ by a power of $M$.
 
-A homomorphism on a quotient need not have a homomorphic lift.
-Sections~\ref{sec:fibers} and~\ref{sec:lift} address this problem.
-Once the action on a normal subgroup is fixed, two lifts of the same
-quotient map with this action differ by a shift in the center of the
-image subgroup. The logarithm of each displacement is affine in these shifts,
-even when the center moves under ambient conjugation. The inverse
-has the opposite shifts transported by the fixed fiber isomorphism.
-Thus the lower bound follows by averaging an upper bound for the
-inverse. Only sections parallel to the two centers enter the argument.
-Section~\ref{sec:finish} iterates this construction and restores the
-height parameter.
-
-For the main and boundary theorems we use finite-dimensional Lie theory, including exponential
-coordinates and the finite Baker--Campbell--Hausdorff (BCH) formula,
-together with measure theory and compactness. The proofs of the main theorem and the boundary theorem are
-independent of the classification and differentiability results cited
-above. We state the external inputs to the applications separately.
+\paragraph{Applications.}
+Section~\ref{sec:finish} treats expanding flows with rotations.
+With the published reductions cited there, the main theorem gives
+the internal classification of focal hyperbolic locally compact
+groups and an application to nonunimodular
+horospherical products with strictly unequal traces. The main and
+boundary theorems themselves use finite-dimensional Lie theory,
+including the finite Baker--Campbell--Hausdorff (BCH) formula,
+measure theory and compactness. Their proofs are independent of
+the classification and differentiability results cited above.
 
 \section{Coordinates and homogeneous scales}\label{sec:scales}
 
-Write $N$ for either nilpotent group, $\mathfrak n$ for its Lie algebra and $D$ for its
-derivation. Put $\delta_r=\exp((\log r)D)$ for $r>0$, on the Lie algebra and on the
-group. We identify subalgebras with their exponential subgroups when specifying a
-subgroup by its Lie algebra. In exponential coordinates Haar measure is Lebesgue measure
-up to a constant and is invariant on both sides. Indeed, in coordinates adapted to the
-descending central series, left and right translations are triangular with identity
-diagonal blocks.
+The main theorem allows a change of height, so we may normalize
+the least weights when passing to the parabolic boundaries. Once
+the boundary scales have been fixed, each quotient must carry the
+dilations induced from the original group. We describe gauges for
+which this passage to a quotient is particularly simple.
+
+Write $N$ for either nilpotent group, $\mathfrak n$ for its Lie algebra
+and $D$ for its derivation. Put $\delta_r=\exp((\log r)D)$ for $r>0$,
+both on the algebra and on the group. We identify subalgebras with
+their exponential subgroups when specifying a subgroup by its Lie
+algebra. In exponential coordinates Haar measure is Lebesgue measure
+up to a constant and is invariant on both sides. Indeed, in coordinates
+adapted to the descending central series, left and right translations
+are triangular with identity diagonal blocks.
 
 Write $D=S+J$, with $S$ acting on the real generalized eigenspace $V_a$ by $a$ and $J$
 nilpotent. The derivation rule, iterated on two generalized eigenvectors, gives
@@ -228,11 +276,13 @@ Indeed, for $u\in V_a$ and $v\in V_b$ we have
 \]
 which vanishes for all sufficiently large $n$. Thus $S,J$ are commuting derivations.
 
-For nontrivial $N$ replace $D$ by $D/m$, where $m$ is its least eigenvalue. The map
-$(x,t)\mapsto (x,mt)$ identifies the original group with this normalized one, on which
-we can transport the given metric. We use this normalization in Sections~\ref{sec:boundary} and~\ref{sec:density}.
-The boundary theorem and Sections~\ref{sec:line}--\ref{sec:lift} use arbitrary
-positive weights. Subgroups and quotients retain their inherited scales.
+If $N$ is nontrivial and $m$ is the least eigenvalue of $D$, the
+map $(x,t)\mapsto (x,mt)$ identifies the original group with the
+one defined by $D/m$ and transports the given metric to it. We use
+this normalization in Sections~\ref{sec:boundary} and~\ref{sec:density}.
+The boundary theorem and Sections~\ref{sec:line}--\ref{sec:lift}
+allow arbitrary positive weights, with the inherited scales on
+subgroups and quotients.
 
 Choose a Euclidean norm with $\langle Dv,v\rangle\ge\epsilon\|v\|^2$ for some
 $\epsilon>0$, by shrinking the off-diagonal Jordan entries in a suitable basis. For
@@ -273,10 +323,13 @@ quasi-isometric embedding satisfies the same two inequalities with an additional
 the lower bound and $+C$ on the upper bound. A quasi-isometry is such an embedding whose
 image is within bounded distance of every target point, uniformly.
 
-Here is the result we will use after constructing a bilipschitz map.
-More generally, allow any continuous proper symmetric left-invariant
-homogeneous quasidistances inducing the group topologies. By compactness
-of the unit sphere they are comparable to the gauges above.
+The existence of a bilipschitz equivalence is independent of the
+particular gauges, since any continuous proper symmetric left-invariant
+homogeneous quasidistances inducing the group topologies are comparable
+to the gauges above by compactness of the unit sphere. The values of
+the two bounds, however, depend on the gauges. In the following theorem,
+$d$ and $d'$ may be any continuous proper symmetric left-invariant
+homogeneous quasidistances inducing the given group topologies.
 
 \begin{boundarythm}
 Let $D,D'$ have strictly positive real spectra. Suppose $F:N\to N'$ is
@@ -319,17 +372,24 @@ gauges and quasi-isometry bounds.
 
 \subsection{Discrete heights}
 
-Use vertices $(x,n)\in N\times\mathbb Z$, vertical edges of length one between
-successive levels over $x$, and horizontal edges of length one at level $n$ if
-$d(x,y)\le e^n$. Give the graph its vertex distance $d_c$. Its inclusion in the Lie
-group with height coordinate $n$ is a quasi-isometry. Indeed each edge has bounded
-Riemannian length by left translation and the compact unit ball condition. Rounding a
-real height moves the point a bounded distance. Two rounded points at bounded Riemannian
-distance have relative coordinates in a compact set after left translation by the first
-point, by completeness and properness. Their heights differ by a bounded amount and
-$e^{-n}d(x,y)$ is bounded. Going up a bounded number of levels connects them by a path
-of bounded length. Subdividing a Riemannian path into unit pieces proves the other
-inequality.
+Two vertical lines over $x\ne y$ can be joined by a single
+horizontal edge as soon as the height reaches $\log d(x,y)$.
+To make this comparison precise, we work on the graph with vertices
+$(x,n)\in N\times\mathbb Z$. Vertical edges join successive levels
+over $x$, and horizontal edges at level $n$ join the vertices over
+$x,y$ when $d(x,y)\le e^n$. All edges have length one. We denote
+the resulting distance on vertices by $d_c$.
+
+The inclusion of the graph at integer heights in the Lie group is
+a quasi-isometry. Indeed, left translation and compactness of the
+closed unit ball give a uniform bound on the Riemannian distance
+between adjacent vertices. Rounding a real height moves a point a
+bounded distance. If two rounded points are at bounded Riemannian
+distance, their relative coordinates lie in a compact set by
+completeness and properness. Their heights thus differ by a bounded
+amount and $e^{-n}d(x,y)$ is bounded. After climbing a bounded number
+of levels we can cross in one edge. Subdivision of a Riemannian path
+into unit pieces now gives the other inequality.
 
 With $\log 0=-\infty$, set
 \[
@@ -407,37 +467,44 @@ groups are trivial, the conclusion is immediate.
 
 \subsection{Choosing the upper endpoint}
 
-Let $P$ be a quasi-isometry of the graphs. Of two downward vertical rays with distinct
-coordinates at least one has a descending image tail, by \eqref{eq:3} and the preceding
-paragraph. Recenter the map along this descending tail, translating the corresponding
-source point and its image to $(e,0)$ in the two graphs. The change of coordinates
-centered at $(x,n)$ is the graph isometry $(y,m)\mapsto(\delta_{e^{-n}}(x^{-1}y),m-n)$.
+We seek a quasi-isometry carrying the upper endpoint to the upper
+endpoint. Starting with any quasi-isometry $P$ of the graphs, we
+obtain one as a limit of translates. Indeed, of two
+downward vertical rays with distinct coordinates at least one has a
+descending image tail, by \eqref{eq:3} and the preceding ray analysis.
+Along that tail we translate the corresponding source point and
+its image to $(e,0)$ in their respective graphs. At $(x,n)$ the
+change of coordinates is the graph isometry
+$(y,m)\mapsto(\delta_{e^{-n}}(x^{-1}y),m-n)$.
 In the new coordinates increasing source height runs backwards along the chosen tail. On
 every fixed finite interval of the vertical line through the new origin the image
 heights now satisfy \eqref{eq:6} for all sufficiently late centers.
 
-Here the graph need not be locally finite. We describe the pointed
-limit using only countably many vertices. At each integer height
-choose a countable dense set of horizontal coordinates containing $e$.
+The graph need not be locally finite, but a countable set of vertices
+suffices for the pointed limit. At each integer height we select a
+countable dense set of horizontal coordinates containing $e$.
 Their union over the levels is a one-net $S$ in the source graph.
-By \eqref{eq:3} each $p\in S$ has images in a fixed product-compact
-set under the centered maps $P_j$. Pass to a diagonal subsequence
-with pointwise limit $P$ on $S$. The uniform inequalities
+By \eqref{eq:3} the images of each $p\in S$ under the centered maps
+$P_j$ lie in a fixed compact set for the product topology. A diagonal
+subsequence converges pointwise on $S$ to a map which we again
+denote by $P$. The uniform inequalities
 \[
   L^{-1}\Delta(p,q)-C\le
   \Delta'(P_j(p),P_j(q))\le L\Delta(p,q)+C
 \]
 pass to the limit by continuity.
 
-To check coarse surjectivity fix any target vertex $y$. Choose
-approximate preimages $p_j$ with a uniform error. Since $P_j(e,0)=(e,0)$,
-the $p_j$ stay in a bounded graph ball, hence have a product cluster
-point $p$. Choose $q\in S$ with $\Delta(p,q)<1$. Along a subsequence
-depending on $y$ we have $\Delta(p_j,q)<1$ eventually. By the upper
-inequality and \eqref{eq:3}, $\Delta'(P_j(q),y)$ is bounded independently
-of $y$, so the same holds for $\Delta'(P(q),y)$. Extend $P$ by composing
-with a retraction to $S$ moving each vertex at most one edge. This is a
-quasi-isometry on the entire graph. The vertical line at $e$ is in $S$,
+For coarse surjectivity, let $y$ be any target vertex and $p_j$
+approximate preimages of $y$ under $P_j$ with a uniform error. As
+$P_j(e,0)=(e,0)$, the $p_j$ stay in a bounded graph ball and
+have a cluster point $p$ in the product topology. By density at the
+height of $p$ there is a $q\in S$ with $\Delta(p,q)<1$. Along a
+subsequence depending on $y$ we have $\Delta(p_j,q)<1$ eventually.
+By the upper inequality and \eqref{eq:3}, $\Delta'(P_j(q),y)$ is
+bounded independently of $y$, so the same holds for $\Delta'(P(q),y)$.
+We extend $P$ by composing with a retraction to $S$ moving each
+vertex at most one edge. This gives a quasi-isometry on the entire
+graph. The vertical line at $e$ is in $S$,
 so \eqref{eq:6} holds there for its image heights and its upper ray goes
 upwards. We use this $P$ henceforth.
 
@@ -464,10 +531,12 @@ For $x\ne y$ set $m=\lceil\log d(x,y)\rceil$. We claim
 \begin{equation}\label{eq:9}
   \big|\log d'(f(x),f(y))-H_x(m)\big|\le C.
 \end{equation}
-The edge at level $m$ and the tracking estimate \eqref{eq:8} give the upper bound. For
-the reverse inequality put $m'=\lceil\log d'(f(x),f(y))\rceil$. Choose $i,j$ so that
-$H_x(i)$ and $H_y(j)$ are each within $B$ of $m'$. The edge at level $m'$ now shows that
-$P(x,i)$ and $P(y,j)$ are a bounded distance apart. The same holds for their preimages.
+The edge at level $m$ and the tracking estimate \eqref{eq:8} give
+the upper bound. For the reverse inequality let
+$m'=\lceil\log d'(f(x),f(y))\rceil$. The bounded gaps in the image
+heights give indices $i,j$ for which $H_x(i)$ and $H_y(j)$ are
+each within $B$ of $m'$. The edge at level $m'$ now puts $P(x,i)$
+and $P(y,j)$ a bounded distance apart, hence also their preimages.
 Thus \eqref{eq:3} gives $m\le i+C$, and \eqref{eq:8} gives $H_x(m)\le m'+C$.
 
 As $y\to x$, the height $m$ tends to $-\infty$, and so does $H_x(m)$ by \eqref{eq:8}.
@@ -540,17 +609,20 @@ $J^p X\ne0$, put $u_r=\exp(\delta_r X)$, $b_r=r|\log r|^p$. Then
 
 \subsection{The displacement estimate}
 
-We show $Q=Q'$, $p=p'$, and, when $Q>1$, that $\nu$ has a nonzero absolutely continuous
-part. Put $v(x)=\log f(x)$ in a fixed basis. On compact sets, \eqref{eq:13} in the
-target and smooth multiplication give
+The edge $u_r$ tests both the trace and the largest block at weight
+one. We shall see that $Q=Q'$, $p=p'$, and, when $Q>1$, that $\nu$
+has a nonzero absolutely continuous part. In a fixed basis write
+$v(x)=\log f(x)$. On compact sets, \eqref{eq:13} in the target
+and smooth multiplication give
 \begin{equation}\label{eq:15}
   \|v(xu_r)-v(x)\|\le C_E L_r(x)(1+|\log L_r(x)|)^{p'}.
 \end{equation}
 Indeed $L_r$ tends uniformly to zero there and $s(1+|\log s|)^{p'}$ is increasing for
 sufficiently small $s>0$.
 
-Split at $L_r=r^2$. Below the cutoff use monotonicity, and above
-it use $|\log L_r|\le 2|\log r|$ for small $r$. This gives
+The logarithm in this estimate is harmless where $L_r\ge r^2$,
+since $|\log L_r|\le 2|\log r|$ there for small $r$. Below the
+cutoff $L_r=r^2$, monotonicity gives the remaining term in
 \[
  \int_E\|v(xu_r)-v(x)\|\,d\mu(x)
  \le C_E (1+|\log r|)^{p'}
@@ -605,7 +677,10 @@ This yields the same contradiction. In particular there exists $x_0$ satisfying
 
 \subsection{Rescaling at the density point}
 
-Define
+Since $Q=Q'$, the same change of scale in both groups cancels
+the volume factor $r^Q$. The density at $x_0$ then controls even
+balls whose centers move a distance of order $r$ from $x_0$.
+Consider the maps
 \[
   F_r(u)=\delta'_{1/r}\big(f(x_0)^{-1} f(x_0\delta_r u)\big).
 \]
@@ -633,14 +708,27 @@ Equations \eqref{eq:11} and \eqref{eq:17} therefore give
 \[
   c_1 d(u,v)\le d'(F(u),F(v))\le c_2 d(u,v)
 \]
-with constants independent of the pair. The bilipschitz map $F$ fixes the identity. No
-Jordan data or invariant foliation were assumed in constructing it.
-This proves Proposition~\ref{prop:scale}.
+with constants independent of the pair. The bilipschitz map $F$ fixes
+the identity. Its construction required no prior knowledge of the
+Jordan data or of an invariant foliation. This proves
+Proposition~\ref{prop:scale}.
+
+For the two five-dimensional groups in the Introduction the trace
+is six and both blocks at weight one have size one. These numerical
+invariants give no information about the term $\varepsilon Z$ in
+$D_\varepsilon T$. We shall use the map $F$ itself to recover it.
 
 \section{Exact increments along one eigenline}\label{sec:line}
 
-We now work with the inherited scales, so the least weight may change upon taking a
-quotient. For a map $F$ write
+For the shear in the Introduction the horizontal increments are
+independent of the base point, although every rescaling about the
+origin reproduces the shear. We seek such increments along an
+eigenline of least weight. In the presence of Jordan blocks we
+must first obtain ordinary Lipschitz control of the projection
+onto the corresponding generalized eigenspace.
+
+We work with the inherited scales, so the least weight may change
+upon passage to a quotient. For a map $F$ write
 \begin{equation}\label{eq:18}
   T_gF(x)=F(g)^{-1}F(gx),\qquad
  \mathcal D_r F(x)=\delta'_{1/r}F(\delta_r x).
@@ -747,9 +835,10 @@ every member of $I$, the connected subgroup of the Lie ideal generated by $X$.
 \end{lemma}
 
 \begin{proof}
-Write $S_0$ for the subgroup of right periods. It is closed by continuity.
-We prove normality by induction on $\dim N$. If $S_0$ is central there
-is nothing to prove. Otherwise, take a noncentral $a=\exp U\in S_0$.
+Continuity makes the subgroup $S_0$ of right periods closed.
+We prove normality by induction on $\dim N$. If $S_0$ is central
+there is nothing to prove. Otherwise let $a=\exp U\in S_0$ be
+noncentral.
 Choose $V$ with $[U,V]\ne0$ and let $k$ be maximal with
 $Z=(\operatorname{ad}U)^k V\ne0$. For each $t\in\mathbb R$ put
 $b_n=\exp(tn^{-k}V)$. Then $b_n\to e$ and
@@ -790,9 +879,13 @@ Then $T_iP=P$ for all $i\in I$ as in Lemma~\ref{lem:period}.
 \end{lemma}
 
 \begin{proof}
-First prove $T_uP=P$ for all $u\in U$ by induction on the target step. This holds in an
-abelian target by the following argument with the entire target as center. In higher
-step project to $M/Z(M)$ and use induction there. For fixed $u\in U$ we therefore have
+To compare $T_uP$ with $P$ for $u\in U$, we would like to apply
+the period lemma to their difference. This is possible as soon as
+the two maps agree modulo the center. We therefore prove $T_uP=P$
+for all $u\in U$ by induction on the nilpotency step of $M$.
+If $M$ is abelian, agreement modulo the center is automatic. In
+higher step it follows by applying the induction hypothesis to
+the projection of $P$ to $M/Z(M)$. Thus for fixed $u\in U$ we have
 \[
   T_uP(x)=P(x)\exp W(x),\qquad W(x)\in\operatorname{Lie} Z(M).
 \]
@@ -824,9 +917,12 @@ containing $X$, hence the ideal generated by $X$.
 
 \section{The action on a normal subgroup}\label{sec:fibers}
 
-We next show that the left equivariance just obtained determines all right increments on
-the same subgroup. This also fixes the action of the dilations on that subgroup,
-including their unipotent parts.
+Section~\ref{sec:periods} gave left equivariance on a normal
+subgroup starting from right increments on a line. We now recover
+the right increments on the whole subgroup. The distinction matters
+when we change the base point, since this conjugates the elements of
+the subgroup. The same argument determines the action of the
+dilations there, including their unipotent parts.
 
 \begin{lemma}[Fiber action]\label{lem:fiber}
 Let $I$ be a connected $\delta$-invariant normal subgroup of $N$ and suppose $F:N\to N'$
@@ -848,9 +944,11 @@ N$ the right increment map on $I$ is a homomorphism,
   \phi_x(i)=F(x)^{-1}F(xi)
    = F(x)^{-1}\phi(xix^{-1})F(x).
 \end{equation}
-It is a bilipschitz embedding with the same bound as $F$. Denote its Lie algebra map by
-$A_x$, and put $A=A_e$. These homomorphisms are smooth by the one-parameter subgroup
-description in exponential coordinates.
+Each $\phi_x$ is a bilipschitz embedding with the same bound as $F$.
+These homomorphisms are smooth by the description of one-parameter
+subgroups in exponential coordinates. Let $A_x$ be the Lie algebra
+map of $\phi_x$ and $A=A_e$. We shall use the Lipschitz bound at
+all scales to see that $A_x$ cannot vary with $x$.
 
 \paragraph{A bounded family of linear maps.}
 For any Lipschitz homomorphism between groups with our gauges, including one defined on
@@ -900,13 +998,23 @@ $\phi$. For example,
 Right increments follow in the same way. The identities pass to locally uniform limits.
 \end{proof}
 
+In the five-dimensional example the least eigenspace generates
+the Heisenberg ideal. Once the fiber isomorphism has been obtained
+there, it determines the image of $Z$ as the bracket of the images
+of $X$ and $Y$. Changing the base point or the scale on the full
+group leaves this image fixed.
+
 \section{Lifting translations from a quotient}\label{sec:lift}
 
-Suppose a translation already acts exactly on the quotient. Its effect on the full map
-lies in $I'$, which can be nonabelian. The conjugation identity in \eqref{eq:26}
-confines the discrepancy to $Z(I')$. This makes linear averaging possible, provided we
-transport the correction at the first endpoint to the second. In
-fact we can keep the original bounds in both directions.
+Suppose a normalized translate of $F$ agrees with $F$ on the
+quotient. At each point the two values differ by an element of
+$I'$, which may be nonabelian. The conjugation identity in
+\eqref{eq:26} confines this difference to $Z(I')$. An element of
+the ambient group can still act nontrivially on $Z(I')$ by
+conjugation. Thus, to compare the shifts at the ends of an edge,
+we must transport the first shift along the edge. With this
+correction we can average logarithmic displacements in both
+directions.
 
 \begin{lemma}[Lifting lemma]\label{lem:lift}
 In the setting of Section~\ref{sec:fibers}, assume \eqref{eq:23} and let $I\subseteq
@@ -922,8 +1030,9 @@ then $G$ retains both bounds of $F$ for those gauges.
 \end{lemma}
 
 \begin{proof}
-Write $F_k=T_k F$ for $k\in L$. These maps have the same quotient by \eqref{eq:27}. At
-each $x$ they implement the same conjugation on $I'$ by \eqref{eq:26}. Hence
+The family $F_k=T_k F$, $k\in L$, consists of lifts of a single
+map by \eqref{eq:27}. At each $x$ they all implement the same
+conjugation on $I'$ by \eqref{eq:26}. Hence
 \begin{equation}\label{eq:28}
   F_k(x)=F(x)\exp s_k(x),\qquad s_k(x)\in\mathfrak z=\operatorname{Lie} Z(I').
 \end{equation}
@@ -990,21 +1099,25 @@ lower bound $\alpha$ for $G_\eta$. In particular the gauges constructed
 in Section~\ref{sec:scales} give uniform bilipschitz estimates.
 
 \smallskip\noindent\emph{Translation invariance of the limit.}
-Take for $\eta_R$ normalized Haar measure on $E_R=\delta_R E$, with $E$ a compact
-neighborhood of $e$ in $L$ of positive finite measure and boundary of measure zero. For
-each fixed $l\in L$,
+To make the average invariant under normalized translations, we
+need sets in $L$ which change little under right translation.
+Let $\eta_R$ be normalized Haar measure on $E_R=\delta_R E$, where
+$E$ is a compact neighborhood of $e$ in $L$ of positive finite
+measure and boundary of measure zero. For each fixed $l\in L$,
 \begin{equation}\label{eq:31}
   \frac{|E_R l\mathbin{\triangle} E_R|}{|E_R|}
  =\frac{|E\,\delta_{1/R}l\mathbin{\triangle}E|}{|E|}\longrightarrow 0 .
 \end{equation}
-Here volumes are computed in $L$. Contraction brings $\delta_{1/R}l$ to $e$, so the
-indicators converge off $\partial E$ and are supported in a fixed compact set for
-$R\ge1$. This proves the limit by dominated convergence. Take a locally uniform
-subsequential limit $G$ of $G_{\eta_R}$ as $R\to\infty$. Compactness from \eqref{eq:18}
-applies. The fiber identities, the quotient and all the preceding
-bounds pass to this limit.
+Here volumes are computed in $L$. Contraction brings $\delta_{1/R}l$
+to $e$, so the indicators converge off $\partial E$ and are supported
+in a fixed compact set for $R\ge1$. This proves the limit by dominated
+convergence. By the compactness following \eqref{eq:18},
+$G_{\eta_R}$ has a locally uniform subsequential limit $G$ as
+$R\to\infty$. The fiber identities, the quotient and all the
+preceding bounds pass to this limit.
 
-Finally apply \eqref{eq:30} with $x=l$ and $y=lg$. The integrand is
+The reason for using right translates becomes apparent in
+\eqref{eq:30} with $x=l$ and $y=lg$. The integrand is
 $\log(T_l F_k(g))=\log F_{kl}(g)$. By the same affineness, now
 at $F(g)$, $T_l G_{\eta_R}(g)$ is exactly
 \begin{equation}\label{eq:32}
@@ -1017,76 +1130,107 @@ $l,g$ the same subsequence therefore gives $T_lG(g)=G(g)$. This proves the lemma
 
 \section{Finite induction and the height factor}\label{sec:finish}
 
+We can now enlarge the normal subgroup on which the map is
+equivariant. The new directions come from the quotient, where the
+least weight may have increased. Lifting the translations and
+rescalings that produce them preserves the action already obtained
+on the original groups. We return to the choice of height at the end.
+
 \begin{proof}[Proof of the boundary theorem]
-Start with $F$ translated to fix the identity, and set $I=\{e\}$.
-Use the Euclidean gauges of Section~\ref{sec:scales} for the construction,
-including on quotients. Comparability makes the given map bilipschitz
-for these gauges. If the original gauges satisfy the condition on
-sections, track their two bounds on the full groups as well. Given \eqref{eq:23} with $I\ne
-N$, apply Lemma~\ref{lem:line} to $\bar F$ on $N/I\to N'/I'$. The quotient is nontrivial
-on both sides. Use a common Lebesgue point for a basis of the
-least eigenspace $E$ as at the end of Section~\ref{sec:line}.
+At a pair of corresponding terms $I,I'$ of the two flags we have
+an identity-preserving bilipschitz map $F:N\to N'$ satisfying
+\eqref{eq:26} with $\phi=F|_I$ an isomorphism onto $I'$.
+Initially we translate $F$ on the left so that $F(e)=e$ and take
+$I=\{e\}$, $I'=\{e\}$. The restriction $\phi$ will remain fixed
+on $I$ as the two subgroups grow.
+
+We use the Euclidean gauges of Section~\ref{sec:scales} and their
+quotient gauges for the construction. Comparability makes $F$
+bilipschitz for these gauges, and their convex logarithmic balls
+give uniform bounds for the limits and averages. When the original
+gauges satisfy the hypothesis on sections, we retain their two
+bounds as well, on the full groups. We need no convexity assertion
+about the projections of the original balls.
+
+Suppose $I\ne N$. By \eqref{eq:23} and Lemma~\ref{lem:fiber},
+the quotient map $\bar F$ is a bilipschitz equivalence
+$N/I\to N'/I'$ between nontrivial groups. We apply
+Lemma~\ref{lem:line} to $\bar F$ at a common Lebesgue point
+for a basis of the least eigenspace $E$ in the
+source quotient, as at the end of Section~\ref{sec:line}.
 The resulting limit $\bar P$ satisfies \eqref{eq:19} along all
 these lines. By Lemma~\ref{lem:left} and closedness of the stabilizer,
 it intertwines left translations on their connected normal closure
 $\bar L$. This subgroup is invariant under quotient dilations.
-Its preimage $L$ in
-$N$ is a dilation-invariant normal subgroup strictly containing $I$. It is connected,
-since in exponential coordinates it is the linear preimage of the ideal of $\bar L$.
+Its preimage $L$ in $N$ is a dilation-invariant normal subgroup
+strictly containing $I$. It is connected, since in exponential
+coordinates it is the linear preimage of the ideal of $\bar L$.
 
-The target subgroup is the corresponding term of its own flag.
-Indeed Lemma~\ref{lem:fiber} applied to $\bar P$ on $\bar L$ gives
-an injection of $E$ into the least target eigenspace. Repeating
-the dimension comparison with $\bar F^{-1}$ gives equality of
-dimensions. Hence $\bar P(\bar L)$ is exactly the normal closure
-of the target eigenspace, by the conjugation identity \eqref{eq:26}
-and surjectivity of $\bar P$.
+We must check that $\bar P(\bar L)$ gives precisely the next term
+on the target side. Lemma~\ref{lem:fiber} applied to $\bar P$ on
+$\bar L$ gives an injection of $E$ into the least target eigenspace.
+Repeating the dimension comparison with $\bar F^{-1}$ gives equality
+of dimensions. Thus the entire target eigenspace occurs. By the
+conjugation identity \eqref{eq:26} and surjectivity of $\bar P$,
+its normal closure is exactly $\bar P(\bar L)$.
 
-To see why the new rule is compatible with the previous ones, let $\bar g$ be the base
-point and $r_j$ the scales of Lemma~\ref{lem:line}. Take any lift $g$ of $\bar g$ and
-use the maps \emph{on the full group}
+To lift $\bar P$ we return to the sequence defining it. If $\bar g$
+is the base point and $r_j$ are the scales of Lemma~\ref{lem:line},
+any lift $g$ of $\bar g$ gives maps on $N$
 \[
   P_j=\mathcal D_{r_j} T_gF.
 \]
-Their quotient maps are precisely the ones converging to $\bar P$. By \eqref{eq:26}
-their restriction to $I$ is exactly $\phi$, and they have both equivariances there. Pass
-to a further subsequence on $N$ with bilipschitz limit $P$. Since the quotient
-projections are continuous, its quotient is $\bar P$. Apply Lemma~\ref{lem:lift} to
-$P,I,L$. This produces a full bilipschitz map fixed by all $T_k$, $k\in L$, still
-agreeing with $\phi$ on $I$. Its image of $L$ is the full preimage
-of $\bar P(\bar L)$, since it maps each fiber onto a fiber. Thus
-Lemma~\ref{lem:fiber} applies at the next pair of flag terms.
-The translates and rescalings preserve both original bounds by
-left invariance and homogeneity. Limits preserve them by continuity,
-and the lifting step preserves them under the stated convexity
-hypothesis by \eqref{eq:30} and its inverse formula.
+Their quotient maps are precisely the ones converging to $\bar P$.
+By \eqref{eq:26} each $P_j$ restricts to $\phi$ on $I$ and
+intertwines both left and right multiplication there. On a further
+subsequence the $P_j$ converge locally uniformly on $N$ to a
+bilipschitz map $P$. Its quotient is $\bar P$ by continuity of
+the projections. Thus $P,I,L$ satisfy the hypotheses of
+Lemma~\ref{lem:lift}. The lemma gives a bilipschitz map
+$G:N\to N'$ fixed by every $T_k$, $k\in L$, still agreeing with
+$\phi$ on $I$. Since $G$ takes each fiber onto a fiber, $G(L)$ is
+the full preimage of $\bar P(\bar L)$. Lemma~\ref{lem:fiber} now
+gives both identities for the enlarged pair of flag terms.
 
-Every iteration increases the dimension of the source ideal, so after at most $\dim N$
-iterations the map is fixed by every $T_x$. It is a bijective homomorphism $\Phi:N\to
-N'$. With $A=d\Phi_e$, \eqref{eq:25} and the homomorphism identity give, simultaneously,
+For the original gauges, left invariance and homogeneity preserve
+both bounds under the translations and rescalings defining $P_j$.
+They pass to $P$ by continuity. The section hypothesis for $I,I'$
+then gives the same bounds for $G$ by \eqref{eq:30} and its inverse
+formula.
+
+The dimension of the source ideal increases strictly. After at most
+$\dim N$ steps the map is fixed by every $T_x$, hence is a bijective
+homomorphism $\Phi:N\to N'$. For $A=d\Phi_e$, the homomorphism
+identity and \eqref{eq:25} give simultaneously
 \begin{equation}\label{eq:33}
   A[X,Y]=[AX,AY]',\qquad A S=S'A,\qquad AJ=J'A.
 \end{equation}
-In particular for each weight $a$ and $j\ge1$, $A$ identifies the kernels of $J_a^j$
-with the corresponding target kernels. The difference of the nullities at $j$ and $j-1$
-counts the blocks of size at least $j$. Even when a bracket lands in the same
-generalized eigenspace as an independent generator, \eqref{eq:33} uses the same $A$ for
-both.
+In the five-dimensional example the class of $T$ is an eigenvector
+in both quotients by the Heisenberg ideal. On the full algebra the
+nilpotent part of $D_1$ satisfies $JT=Z$, whereas that of $D_0$
+is $J'=0$. An intertwining isomorphism from $D_1$ to $D_0$ would
+therefore satisfy $AZ=J'AT=0$, which is impossible.
 
-This proves the boundary theorem.
+More generally, for each weight $a$ and $j\ge1$, $A$ identifies
+the kernels of $J_a^j$ with the corresponding target kernels.
+The difference of the nullities at $j$ and $j-1$ counts the
+blocks of size at least $j$. Even when a bracket lies in the same
+generalized eigenspace as an independent generator, \eqref{eq:33}
+uses the same $A$ for both. This proves the boundary theorem.
 \end{proof}
 
 \paragraph{A bound for arbitrary gauges.}
+A loss in the bounds can be estimated once for the whole induction.
 For a homogeneous quasidistance $d$ let $C_d(r)$ be the convex hull
-of the logarithm of the closed ball of radius $r$ about $e$. Put
+of the logarithm of the closed ball of radius $r$ about $e$, and let
 \[
  \kappa_d=\max_{v\in C_d(1)}d(e,\exp v).
 \]
 For nontrivial groups we can always retain the bounds
-$\alpha/\kappa_d$ and $\beta\kappa_{d'}$. Indeed, throughout the
-induction require the logarithm of each forward displacement to
-belong to $C_{d'}(\beta d(x,y))$ and impose the corresponding
-condition on the inverse with $C_d$ and $1/\alpha$. These compact
+$\alpha/\kappa_d$ and $\beta\kappa_{d'}$. Indeed, it suffices
+throughout the induction that the logarithm of each forward
+displacement belong to $C_{d'}(\beta d(x,y))$, with the corresponding
+condition on the inverse using $C_d$ and $1/\alpha$. These compact
 convex sets scale by the linear dilations. The conditions therefore
 persist under translations, rescalings and limits (for inverses
 use \eqref{eq:18} and compactness of preimages), and under averaging
@@ -1095,12 +1239,13 @@ inclusions to bounds by homogeneity. The two factors thus enter
 only once, independently of the number of lifts.
 
 \begin{proof}[Proof of the main theorem]
-Assume \textup{(i)}. Section~\ref{sec:boundary} handles the trivial
-nilpotent groups. Otherwise normalize by the least eigenvalues
-$m_1,m_2$. Section~\ref{sec:boundary} and Proposition~\ref{prop:scale} give a
-bilipschitz equivalence, using a linear one if the normalized trace
-is one. Applying the boundary theorem and differentiating its
-intertwining relation gives
+Suppose \textup{(i)} holds. Section~\ref{sec:boundary} settles the
+cases involving trivial nilpotent groups. Otherwise, after
+normalization by the least eigenvalues $m_1,m_2$,
+Section~\ref{sec:boundary} and Proposition~\ref{prop:scale} give
+a bilipschitz equivalence, a linear one if the normalized trace is
+one. Differentiating the intertwining relation of the boundary
+theorem in these normalized coordinates gives
 $A(D_1/m_1)=(D_2/m_2)A$. Thus $AD_1=cD_2A$ with $c=m_1/m_2$, proving \textup{(ii)}.
 Comparison of spectra forces this value of $c$.
 
@@ -1133,18 +1278,19 @@ locally uniformly on $H$.
 \end{corollary}
 
 \begin{proof}
-Take $g$ as at the end of Section~\ref{sec:line}. Every subsequential
-limit $P$ on $N$ has the same right increments along the chosen basis
-lines. Hence all limits agree on $H$, by products and continuity.
+The restriction to $H$ is already determined by the first limit.
+Indeed, at any common Lebesgue point $g$ as at the end of
+Section~\ref{sec:line}, all subsequential limits $P$ on $N$ have
+the same right increments along the chosen basis lines. By products
+and continuity they agree on $H$.
 By Lemma~\ref{lem:left}, $P$ intertwines left translations on the
 normal closure of each line. The elements fixing $P$ under $T$ form
 a closed subgroup, so this holds on the connected normal closure of
 $H$. This is the first nonzero flag term. Its image is the first
 target term by the same dimension comparison as in the induction.
-Start the induction with $P$ and this normal subgroup. The resulting
-$\Phi_g$ retains $P$ there.
-Compactness and uniqueness of the restriction give the full limit
-on $H$.
+Beginning the induction with $P$ and this normal subgroup therefore
+gives an isomorphism $\Phi_g$ agreeing with $P$ there. Compactness
+and uniqueness of the restriction give the full limit on $H$.
 \end{proof}
 
 \begin{corollary}[Positive measure]\label{cor:positive}
@@ -1156,13 +1302,14 @@ assumption.
 
 \begin{proof}
 An injection into the trivial group forces the source to be
-trivial here. Otherwise restrict the map to a compact set $E$ of
-positive measure. First take $Q\ge Q'$. For a compact
-$K'\subset F(E)$ and a bounded open neighborhood $O'$ of $K'$, cover
-$K'$ by balls of radii less than $\varepsilon$ contained in $O'$.
-Use centers in $K'$ and select disjoint balls from a finite
-subcover as in the proof of \eqref{eq:16}. The fixed enlargements
-cover $K'$, so the inverse bound gives
+trivial here. Otherwise we may restrict the map to a compact set
+$E$ of positive measure. Suppose first that $Q\ge Q'$. In this
+case the inverse bound will give density points on both sides.
+For a compact $K'\subset F(E)$ and a bounded open neighborhood
+$O'$ of $K'$, we cover $K'$ by balls centered in $K'$ of radii
+less than $\varepsilon$ and contained in $O'$. From a finite
+subcover the selection argument for \eqref{eq:16} gives disjoint
+balls whose fixed enlargements cover $K'$. The inverse bound yields
 \[
  |F^{-1}(K')|\le C\sum_i r_i^Q
        \le C'\varepsilon^{Q-Q'}|O'|.
@@ -1171,18 +1318,21 @@ Taking $K'=F(E)$ forces $Q=Q'$. By regularity the inverse carries
 null sets to null sets. Choose $x\in E$ such that $x$ and $F(x)$
 are density points of $E$ and $F(E)$, respectively.
 
-If $Q<Q'$ and $\dim N\ge\dim N'$ we need only take a density point
-$x$ of $E$. Translate both base points to the identity and dilate
-both sets by $1/r$. In every fixed ball the volume of the source
-complement tends to zero as $r\downarrow0$, by \eqref{eq:16}.
-The same holds on the target side in the equal-trace case.
-Along $r=1/j$ approximate a countable dense set in the source by
-points of the rescaled sets. Keep their images as well, and in the
-equal-trace case do the same starting with a dense set in the target.
-All partners of each approximating sequence stay in a compact ball
-by the two bounds at the identity. A diagonal subsequence gives a
-relation with dense source projection and the same two inequalities.
-Its closure is the graph of a bilipschitz embedding defined on $N$
+If $Q<Q'$ and $\dim N\ge\dim N'$ we need only a density point
+$x$ of $E$. In either case we translate the two base points to
+the identity and dilate both sets by $1/r$. In every fixed ball
+the volume of the source complement tends to zero as $r\downarrow0$,
+by \eqref{eq:16}. The same holds on the target side in the
+equal-trace case.
+
+Along $r=1/j$ we can thus approximate a countable dense set in the
+source by points of the rescaled sets. We consider these points
+together with their images and, in the equal-trace case, also
+approximate a countable dense set in the target and include the
+corresponding preimages. By the two bounds at the identity each
+sequence of pairs stays in a compact set. A diagonal subsequence
+gives a relation with dense source projection and the same two
+inequalities. Its closure is the graph of a bilipschitz embedding defined on $N$
 with closed image, by completeness. This image is dense in the
 equal-trace case. Under the dimension hypothesis, invariance of
 domain in exponential coordinates first forces equality of dimensions
@@ -1204,9 +1354,9 @@ This is the usual reduction to real spectrum
 \cite[Proposition~H1 and Theorem~B]{KLG}. Indeed $K=D-D_{\rm r}$
 respects complex conjugation and is a derivation by the complex
 version of the weight rule in Section~\ref{sec:scales}. It commutes
-with $D_{\rm r}$ and generates a relatively compact group. Choose
-an inner product making $e^{tK}$ orthogonal. With the height axis
-unit and orthogonal to $\mathfrak n$, the squared length of
+with $D_{\rm r}$ and generates a relatively compact group. Averaging
+an inner product over its closure makes $e^{tK}$ orthogonal.
+With the height axis unit and orthogonal to $\mathfrak n$, the squared length of
 $((dL_x)_e v,s)$ at $(x,t)$ is
 \[
  \|e^{-tD}v\|^2+s^2=\|e^{-tD_{\rm r}}v\|^2+s^2.
@@ -1214,10 +1364,10 @@ $((dL_x)_e v,s)$ at $(x,t)$ is
 Thus the two models have identical metrics in these coordinates.
 Changing left-invariant metrics is bilipschitz, so the main theorem
 applies. For $N=\mathbb R^2$, adding a nonzero infinitesimal rotation
-to the identity gives a nonisomorphic group with the same geometry:
-the adjoint action of a height generator acquires nonreal spectrum,
-whereas every adjoint operator in the original Lie algebra has real
-spectrum.
+to the identity preserves the geometry. The resulting group cannot
+be isomorphic to the original one, since the adjoint action of a
+height generator acquires nonreal spectrum and every adjoint
+operator in the original Lie algebra has real spectrum.
 \end{proof}
 
 For the next two applications we use published reductions.
@@ -1264,14 +1414,16 @@ and only if they are isomorphic.
 \end{corollary}
 
 \begin{proof}
-View each product as the pairs $((x,t),(y,-t))$ in the two
-Heintze factors, with the larger trace first. In each factor choose
-a negatively curved left-invariant metric with vertical generator
-$T$ unit and orthogonal to the nilpotent algebra. To see that this
-normalization is possible, choose a basis of the latter making the
-off-diagonal Jordan entries arbitrarily small. Multiply all these
-basis vectors by a common small scalar and declare the resulting
-$X_i$ orthonormal. This shrinks their bracket constants without
+Each product consists of pairs $((x,t),(y,-t))$ in the two
+Heintze factors, with the larger trace first. To compare their
+height parameters we need a negatively curved left-invariant
+metric on each factor for which the vertical generator $T$ is
+unit and orthogonal to the nilpotent algebra.
+
+Such metrics exist. In a suitable basis of the nilpotent algebra
+the off-diagonal Jordan entries are arbitrarily small. Multiplying
+all these basis vectors by a common small scalar and declaring the
+resulting $X_i$ orthonormal shrinks their bracket constants without
 changing the matrix of the derivation. In the limit only
 $[T,X_i]=a_i X_i$ remains, with $a_i>0$. The Koszul formula gives
 $\nabla_T=0$ on invariant fields, $\nabla_{X_i}T=-a_iX_i$ and
@@ -1305,9 +1457,15 @@ unequal-trace case with Carnot or Carnot-by-Carnot factors, see \cite[Theorem~D]
 
 \section{A resonant bracket pencil}\label{sec:pencil}
 
-We exhibit two groups with identical derivation matrices for which the bracket obstructs
-quasi-isometry. The relevant invariant is a configuration of four points on a projective
-line. Let $U=W=(\mathbb R^2)^4$ and $Z=\mathbb R^3$ with basis $z_1,z_2,z_3$. Write
+The same linear map must satisfy all three identities in
+\eqref{eq:33}. We give a family in which the derivation matrix
+is fixed and the bracket determines four points on a projective
+line. Three distinct points can always be carried to any other
+ordered triple of distinct points. The fourth gives a cross-ratio
+which can obstruct quasi-isometry.
+
+Let $U=W=(\mathbb R^2)^4$ and $Z=\mathbb R^3$ with basis
+$z_1,z_2,z_3$. Write
 \begin{equation}\label{eq:34}
   \begin{gathered}
    B_\lambda(u,w)=\sum_{i=1}^4 u_i^{\mathsf T}w_i\,(z_1+\lambda_i z_2),\\
@@ -1317,8 +1475,9 @@ line. Let $U=W=(\mathbb R^2)^4$ and $Z=\mathbb R^3$ with basis $z_1,z_2,z_3$. Wr
 Bilinearity of $B_\lambda$ gives associativity. In these ordered coordinates the
 exponential of a Lie algebra vector $(u,w,z)$ is $(u,w,z+\tfrac12 B_\lambda(u,w))$. The
 mixed bracket $[u,w]$ is $B_\lambda(u,w)$, the brackets within $U$ and within $W$
-vanish, and $Z$ is central. Take four distinct real $\lambda_i$. Put $J_0 e_2=e_1$, $J_0
-e_1=0$ and use the derivation
+vanish, and $Z$ is central. Here the $\lambda_i$ are four distinct
+real numbers. With $J_0$ given by $J_0 e_2=e_1$, $J_0 e_1=0$,
+the derivation is
 \[
   \begin{gathered}
    D_U=1+J_0,\qquad D_W=2-J_0^{\mathsf T},\qquad
@@ -1383,25 +1542,34 @@ $C:Z_0\to Z'_0$ intertwining the pairings and respecting the marking.
 For $\xi\in Z_0^*$ the determinant is $\prod_i\xi(v_i)^2$.
 A line occurring $k$ times gives a projective root of multiplicity
 $2k$ at its annihilator, so the two multisets match.
-Conversely choose a linear representative $C$ and write
-$Cm=\rho m'$ with $\rho\ne0$ (take $\rho=1$ if unmarked), and
-$Cv_i=d_i v'_{\sigma(i)}$ for a permutation $\sigma$.
-Extend $C$ by $z_3\mapsto\rho z'_3$. Send block $i$ to block
-$\sigma(i)$ by the identity on the $U$-block and $d_i\mathrm{Id}$
-on the $W$-block. This preserves the pairing and intertwines all
-three nilpotent parts. The main theorem applies.
+Conversely, a linear representative $C$ of the projective
+isomorphism satisfies $Cm=\rho m'$ with $\rho\ne0$ (we may take
+$\rho=1$ if unmarked), and $Cv_i=d_i v'_{\sigma(i)}$ for a
+permutation $\sigma$. We extend $C$ by $z_3\mapsto\rho z'_3$.
+On block $i$ the map to block $\sigma(i)$ given by the identity
+on the $U$-block and $d_i\mathrm{Id}$ on the $W$-block realizes
+the factor $d_i$ in the pairing. Together these maps preserve the
+pairing and intertwine all three nilpotent parts. The main theorem
+applies.
 \end{proof}
 
-\section{What partial boundary data can miss}\label{sec:limits}
+\section{Boundary examples and optimal distortion}\label{sec:limits}
 
-The first four examples explain why the induction retains a map
-on the full nilpotent group. The first and third concern algebraic
-data, the second and fourth the maps used to recover them. The
-remaining subsections test the geometric hypothesis in the boundary theorem.
+The first four examples show how a quotient can conceal a Jordan
+chain, how a change of basis can move its endpoint in a bracket
+pencil, and why the base point and the adjoint action matter
+when comparing displacements. The shear that survives rescaling
+suggests a quantitative question. Can a shear have smaller
+distortion than every dilation-equivariant isomorphism?
+We answer this for two weights in Sections~\ref{sec:loss}
+and~\ref{sec:metric}, then compare the two optima as the dimension
+and the gauges vary.
 
 \subsection{Jordan chains across a quotient}
 
-On the abelian plane compare
+The plane already shows why the induction keeps track of lifts.
+In the example from the Introduction the two derivations and
+their common invariant line are
 \[
   D= \begin{pmatrix}1&1\\0&1\end{pmatrix},
  \qquad D'=I,\qquad I_0=\mathbb R e_1.
@@ -1422,8 +1590,12 @@ comparison uses target time $(m_1/m_2)t$ for source time $t$.
 
 \subsection{A shear that survives every dilation}
 
-Use \eqref{eq:34} with $\lambda_1=0$. Let $u_*$ be the first vector in the first $U$
-block, $x$ the first coordinate of the first $W$ block, and
+On the nonabelian groups of Section~\ref{sec:pencil}, the shear
+from the Introduction contributes an additional bracket term to a
+displacement. A primitive of the shear cancels its first-order part.
+In \eqref{eq:34} let $\lambda_1=0$, let $u_*$ be the first vector
+in the first $U$ block and $x$ the first coordinate of the first
+$W$ block. The two functions are
 \[
   a(x)=\sqrt{|x|},\qquad H(x)=\tfrac23 x\sqrt{|x|}.
 \]
@@ -1454,7 +1626,8 @@ At $x=0$ the transverse shift has no finite ordinary derivative. Since $a(r^2x)=
 and $H(r^2x)=r^3H(x)$, we have $\mathcal D_r S=S$ at the identity for every $r>0$. A
 sequence of dilations alone need not converge to a homomorphism.
 
-One can see the cancellation explicitly. Put $b=B_\lambda(u,h)$. Compare the edges
+The bracket itself can still be read from two edges. With
+$b=B_\lambda(u,h)$, these are
 \[
   \begin{gathered}
    (u,w,z)\ \longrightarrow\ (u,w+h,z+b),\\
@@ -1469,8 +1642,12 @@ uses central differences of translates in Lemma~\ref{lem:left} and transported s
 
 \subsection{The pencil and the position of the Jordan chain}
 
-In \eqref{eq:34}, take parameters $(0,1,2,3)$ and $(0,1,2,4)$. Each nilpotent algebra
-has dimension 19. The weight-one and weight-two layers each have four size-two blocks.
+The unmarked pencil can distinguish groups with identical Jordan
+forms. Conversely, a change of basis identifying two pencils need
+not respect the end of a Jordan chain. For the first phenomenon
+consider the parameters $(0,1,2,3)$ and $(0,1,2,4)$ in
+\eqref{eq:34}. Each nilpotent algebra has dimension 19.
+The weight-one and weight-two layers each have four size-two blocks.
 The weight-three layer has one size-two and one size-one block. In both examples $J_Z
 z_3=z_1$ is in the derived plane. The common weights make the mixed bracket resonant
 since $1+2=3$. The disjoint projective cross-ratio orbits in Section~\ref{sec:pencil}
@@ -1499,8 +1676,11 @@ two groups even though the unmarked pencils are equivalent.
 
 \subsection{A noncentral fiber correction in step six}
 
-Let $E$ have basis $E_0,\ldots,E_5$, let $M E_j=E_{j+1}$ with $M E_5=0$, and write
-$R(t)=e^{tM}$. Use the group law
+The adjoint term in \eqref{eq:29} can affect several weights
+even when the shift takes values in the center of the fiber.
+Here one nilpotent operator accounts for all these terms. Let $E$
+have basis $E_0,\ldots,E_5$, let $M E_j=E_{j+1}$ with $M E_5=0$,
+and write $R(t)=e^{tM}$. The group law is
 \[
   (x,a,b,v)(y,c,d,w)
   =(x+y,a+c,b+d,v+R(x)w+ad E_5).
@@ -1551,7 +1731,10 @@ fiber.
 
 \subsection{The exact threshold for two weights}\label{sec:loss}
 
-For a pair of homogeneous gauges write
+Convexity entered the proof when we averaged displacements in a
+section of a logarithmic ball. If the average leaves the ball, a
+different choice of isomorphism might still preserve both bounds.
+For a pair of homogeneous gauges we measure the loss by the ratio
 \[
   \mathcal R=
    \frac{\inf_{\Phi}\operatorname{dist}(\Phi)}
@@ -1559,9 +1742,10 @@ For a pair of homogeneous gauges write
   \operatorname{dist}(F)=\operatorname{Lip}(F)\operatorname{Lip}(F^{-1}).
 \]
 The infima are over dilation-equivariant Lie group isomorphisms and
-over bilipschitz equivalences, respectively. Here we vary the gauges
-on a fixed group. By composing with an equivariant isomorphism, the
-same comparison applies to two equivalent groups.
+over bilipschitz equivalences, respectively. We denote these two
+infima by $L$ and $M$, so that $\mathcal R=L/M$. Here we vary the
+gauges on a fixed group. By composing with an equivariant isomorphism,
+the same comparison applies to two equivalent groups.
 
 Suppose $D$ is diagonalizable with weights $1,b$, where $b>1$. Write
 \[
@@ -1586,37 +1770,46 @@ isomorphisms and $M$ for bilipschitz equivalences.
 \end{proposition}
 
 \begin{proof}
-We first reduce a given map to one shear. Choose a complement $T$
-to $U$ in $W$. Take a limit $P$ as in the proof of
-Corollary~\ref{cor:first}, keeping both bounds. The subgroup generated
-by $\exp V$ has algebra $V\oplus U$ and is normal. By \eqref{eq:26},
-$P$ acts on it by an equivariant isomorphism onto itself. Indeed the
-injective weight-preserving map on $V$ is onto, and brackets then
-give surjectivity on $U$. Denote the two restrictions by $A$ and $C$.
+The subgroup generated by $\exp V$ has Lie algebra $V\oplus U$
+and is normal. The first limit $P$ in the proof of
+Corollary~\ref{cor:first} already acts on this subgroup by an
+equivariant isomorphism onto itself. Indeed, by \eqref{eq:26} the
+restriction is an injective homomorphism preserving weights. Its
+linear map on $V$ is onto, and brackets then give surjectivity
+on $U$. Denote the two restrictions by $A$ and $C$.
+
+At this stage $P$ retains both original bounds, since only
+translations, dilations and a limit have been used. The fiber
+identities now determine $P$ everywhere from its values on
+representatives of $W/U$. We use a complement $T$ of $U$ in $W$
+for these representatives.
 
 For $t\in T$, $P(\exp t)$ centralizes $\exp V$ by \eqref{eq:26}, hence
 is central. In exponential coordinates we therefore have
 \[
     P(x,u+t)=(Ax+h(t),Cu+k(t)),\qquad h(t)\in Z,\quad k(t)\in W .
 \]
-Put $p=1/b$. Comparison with the gauge
+With $p=1/b$, comparison with the gauge
 $B(x,w)=\max(\|x\|,\|w\|^p)$ shows that $h$ is $p$-H\"older and
-$k$ is Euclidean Lipschitz. Choose a differentiability point $t_0$
-of $k$ by Rademacher's theorem and
-take a further limit of $\mathcal D_r T_{\exp t_0}P$ as $r\downarrow0$.
-The vertical term becomes $Lt$, where $L=dk_{t_0}$, since it is
-the limit of $r^{-b}(k(t_0+r^bt)-k(t_0))$. The new $h$ is still $p$-H\"older and vanishes
-at zero. The induced linear map $T\to W/U$ is bijective by the
-quotient bounds. With $B_0(u+t)=Cu+Lt$ for $u\in U$, we have
-reduced the given map, without changing the bounds, to
+$k$ is Euclidean Lipschitz. Thus we can linearize the vertical
+component without any differentiability assumption on $h$.
+By Rademacher's theorem $k$ has a differentiability point $t_0$.
+In a further limit of $\mathcal D_r T_{\exp t_0}P$ as $r\downarrow0$,
+the vertical term becomes $Lt$, where $L=dk_{t_0}$, since it is
+the limit of $r^{-b}(k(t_0+r^bt)-k(t_0))$. The new $h$ is still
+$p$-H\"older and vanishes at zero. The induced linear map
+$T\to W/U$ is bijective by the quotient bounds. Thus with
+$B_0(u+t)=Cu+Lt$ for $u\in U$, the map with both original bounds
+now has the form
 \begin{equation}\label{eq:normal}
  (x,w)\longmapsto(Ax+h(t),B_0w),\qquad w=u+t.
 \end{equation}
 Deleting $h$ gives an equivariant isomorphism $\Phi$, since
 $B_0$ is invertible and the bracket is already preserved on $V$.
 
-If $T=0$ this proves the first assertion. Suppose $d_0\le b$ and
-fix $0\ne t\in T$. The map $s\mapsto h(st)$ cannot embed the
+If $T=0$ this proves the first assertion. When $d_0\le b$ we
+can test the bounds for $\Phi$ separately on each line in $T$.
+Fix $0\ne t\in T$. The map $s\mapsto h(st)$ cannot embed the
 snowflaked interval $([0,1],|s-s'|^p)$ bilipschitzly in $Z$.
 Indeed the source line with weight $b$ has trace $b\ge d_0$.
 Corollary~\ref{cor:positive} would give an equivariant isomorphism
@@ -1641,9 +1834,10 @@ $h:\mathbb R\to Z$ and $0<c\le1$ with
 \[
          c|s-t|^p\le\|h(s)-h(t)\|\le |s-t|^p .
 \]
-Indeed, use equivalence of norms and normalize the upper bound to
-one. Rescale the embedding to $[-j,j]$ with the same bounds,
-translate to fix zero, and take a locally uniform limit.
+Indeed, equivalence of norms allows us to normalize the upper
+bound to one. Rescaling the embedding to $[-j,j]$ preserves
+the bounds, and after translation to fix zero we obtain the map
+on the line by taking a locally uniform limit.
 Choose a norm-one functional $\lambda$ on $W$ annihilating $U$.
 For $\eta>0$ consider the shear
 \[
@@ -1701,12 +1895,14 @@ Two implications govern the change of profiles.
 The first follows from $s'<4$. For the second we have $s'<\gamma/2$
 and $q>1/2$, so $\gamma/2<s<2$.
 
-Take $M>1$, $0<\eta\le\min\{1/13,(M-1)/2\}$, and set
+For $M>1$ and $0<\eta\le\min\{1/13,(M-1)/2\}$ the required
+profiles are
 \[
  f=1+(M-1)P,\qquad g=1+(M-1)Q+(M^2-M)H .
 \]
-Use $\rho_f$ in the source. In the target give the horizontal
-term enough slack for the shear, setting
+The source gauge is $\rho_f$. Since the shear changes the horizontal
+norm by at most $\eta R$, adding this amount to the horizontal term
+in the target prevents a decrease in that term. We thus take
 \[
  \widetilde\rho_g(y,w)=\max\{\|y\|+\eta R,R g(s',q)\}
 \]
@@ -1740,6 +1936,12 @@ the first dimension $d$ allowing unbounded loss is three.
 
 \subsection{The same threshold for distances}\label{sec:metric}
 
+In the preceding examples the quasi-triangle constants become
+unbounded. For distances it suffices to make the ratio of the two
+test values slightly larger than the distortion of the shear.
+This leaves room to enforce the triangle inequality by a small
+perturbation.
+
 \begin{proposition}\label{prop:metric}
 With the same two weights $1,b$, preservation of both bounds for
 every pair of homogeneous distances has the same criterion
@@ -1749,9 +1951,9 @@ is arbitrarily close to one.
 \end{proposition}
 
 \begin{proof}
-Only the construction when $W\ne U$ and $d_0>b$ remains.
-We keep the horizontal norm and make a small perturbation of the
-vertical term. In the notation of Section~\ref{sec:loss}, take
+Proposition~\ref{prop:loss} leaves only the case $W\ne U$ and
+$d_0>b$. We keep the horizontal norm fixed and perturb the vertical
+term. In the notation of Section~\ref{sec:loss}, let
 $\eta=\varepsilon$ with $0<\varepsilon<1/20$, and put
 \[
  a=\gamma/16,\qquad f=1+\varepsilon aP,\qquad
@@ -1778,11 +1980,11 @@ displacements with $w=0$ are unchanged. Hence \eqref{eq:vertical} gives
 for every equivariant isomorphism, since $12\varepsilon<1-\varepsilon$.
 
 \smallskip\noindent\emph{The triangle inequality.}
-Choose the norm on $W$ so that
+The only contribution from the group law that requires an estimate
+is the bracket. Multiplying the norm on $W$ by a scalar gives
 $\|[x,y]/2\|\le\kappa\|x\|\|y\|$, with $\kappa$ as small as needed
-and zero if $b\ne2$. This is possible by multiplying that norm by
-a scalar. Choose $\lambda$ with respect to this norm. We give the
-estimates uniformly in the choice of norm and functional.
+and zero if $b\ne2$. We choose $\lambda$ with respect to this norm.
+The estimates below are uniform in the choice of norm and functional.
 
 Write $\rho=\max(\|x\|,J(x,w))$ for either gauge, where
 $J(x,w)=R(1+\varepsilon\psi(s,q))$ and $J(x,0)=0$. As a function of
@@ -1798,9 +2000,9 @@ $\|w\|^p>A/2$ and $\|z\|\le\|w\|/2$,
 Indeed the change in $R$ is at most $C_b\|w\|^{p-1}\|z\|$ and
 the change in $q$ is at most $4\|z\|/\|w\|$.
 
-Take two elements $(x,w),(y,v)$ of gauges $A\ge B>0$. The product
+For elements $(x,w),(y,v)$ of gauges $A\ge B>0$, the product
 is $(x+y,w+z)$ with $z=v+[x,y]/2$. The horizontal term is already
-bounded by $A+B$. Also
+bounded by $A+B$. For the vertical term we have
 \[
  \|w\|\le (A/(1-\varepsilon))^b,\qquad
  \|z\|\le (B/(1-\varepsilon))^b+\kappa AB ,
@@ -1826,7 +2028,9 @@ At $\kappa=\varepsilon=0$ the ratio of this expression to $A+B$
 has maximum strictly below one on that compact range. Decreasing
 $\kappa$ if necessary and then taking $\varepsilon$ sufficiently
 small proves subadditivity. The order $A\ge B$ entails no restriction,
-by inversion and symmetry. This proves the proposition.
+by inversion and symmetry. Both gauges lie between
+$1-\varepsilon$ and $1+2\varepsilon$ times $B(x,w)$, so the
+bilipschitz constant of the identity tends to one.
 \end{proof}
 
 For arbitrary weights $a_1<a_2$ the quasidistance criterion uses
@@ -1840,11 +2044,14 @@ of weight $a_1$ rules out homogeneous distances.
 
 \subsection{The range of the two optimal distortions}\label{sec:range}
 
-Fix $b>1$ and put $p=1/b$. A subdivision of a vertical edge can
-restrict the possible losses. For example, if $3^p=2$, the sum of
-the three normalized increments over consecutive unit intervals is
-twice the normalized increment over their union. This cancels the
-shear in a comparison using three forward and two reverse steps.
+For homogeneous quasidistances we now ask which pairs of optimal
+distortions can occur at a fixed weight $b>1$ when the dimension
+may vary. Write $p=1/b$. The increments of a shear at different
+scales cannot be prescribed independently. For example, if $3^p=2$,
+the sum of the three normalized increments over consecutive unit
+intervals is twice the normalized increment over their union.
+In a comparison using three forward and two reverse steps the
+shear therefore cancels.
 
 Write $[t]$ for unit mass at $t$. Let $\ell_b$ be the least number
 of intervals $s_i<t_i$, allowing repetitions, for which
@@ -1872,13 +2079,14 @@ $1<M\le L\le M^m$ as the gauges vary.
 \end{proposition}
 
 \begin{proof}[Proof of the upper bound]
-Both optima are attained. Translate to fix zero and dilate the target
-to make the lower bound one, then use the compactness in
-\eqref{eq:18}. The homomorphism and dilation identities are closed
-under this convergence. Use \eqref{eq:normal} to write an optimal
-equivalence as $(x,t)\mapsto(Ax+h(t),B_0t)$ with bounds $1,M$.
-If $M=1$, the difference $h(t+w)-h(t)$ is independent of $t$ for
-every $w$. Indeed two different differences would give a nonzero
+Both optima are attained. Indeed, after translation to fix zero
+and dilation of the target to make the lower bound one, a minimizing
+sequence has a convergent subsequence by \eqref{eq:18}. The
+homomorphism and dilation identities are closed under this convergence.
+By \eqref{eq:normal} an optimal equivalence can thus be taken in
+the form $(x,t)\mapsto(Ax+h(t),B_0t)$ with bounds $1,M$.
+If $M=1$, the increment $h(t+w)-h(t)$ is independent of $t$ for
+every $w$. Indeed, two distinct values would give a nonzero
 horizontal period of the target gauge on the slice over $B_0w$,
 by varying the horizontal increment over all of $V$. This contradicts
 properness. Thus $h$ is additive, and its global $p$-H\"older bound
@@ -1894,17 +2102,20 @@ and rescaling gives, for every $x$,
 \[
  \rho(x,w)\le \rho'(Ax+v_i,B_0w)\le M\rho(x,w).
 \]
-Pair each negative sign with a positive one. A forward step $i$
-and a reverse step $j$ change $x$ by $A^{-1}(v_i-v_j)$ and the
-gauge by a factor in $[1/M,M]$. After these $n-1$ pairs and the
-remaining positive step we reach $(Ax,B_0w)$, since
-$\sum_i\epsilon_i v_i=0$ by \eqref{eq:relation}. This gives bounds
-$M^{1-n},M^n$ for the equivariant map and proves $L\le M^{2n-1}$.
+Of the $2n-1$ signs, $n$ are positive. Pairing each negative
+sign with a positive one allows us to alternate the two comparisons.
+A forward step $i$ followed by a reverse step $j$ changes $x$ by
+$A^{-1}(v_i-v_j)$ and the gauge by a factor in $[1/M,M]$. After
+these $n-1$ pairs and the remaining positive step we reach
+$(Ax,B_0w)$, since $\sum_i\epsilon_i v_i=0$ by \eqref{eq:relation}.
+This gives bounds $M^{1-n},M^n$ for the equivariant map and proves
+$L\le M^{2n-1}$.
 \end{proof}
 
-For each finite cutoff below $\ell_b$ we construct a curve excluding
-cancellation up to that cutoff with one more plus than minus sign.
-Its dimension may depend on the cutoff.
+For the converse we need a curve whose increments admit no shorter
+cancellation, even in the limit, with one more plus than minus sign.
+We can exclude all such cancellations up to any finite cutoff below
+$\ell_b$, allowing the dimension to depend on the cutoff.
 
 \begin{lemma}[Separated increments]\label{lem:increments}
 For each integer $1\le k<\ell_b$ there is a map $h:\mathbb R\to\mathbb R^d$
@@ -1917,34 +2128,46 @@ members of $S$ with sign sum one vanishes.
 \end{lemma}
 
 \begin{proof}
-For a large integer $a$, use complex coordinates
+A signed sum of increments over at most $k$ intervals involves at
+most $2k$ endpoints. For a real signed measure of mass zero on
+so few points of the circle, the first $k$ Fourier moments and
+their conjugates give enough consecutive moments to test vanishing
+by a Vandermonde determinant.
+To read these moments for intervals of comparable lengths we need
+a frequency adapted to their common scale. Grouping dyadic exponents
+by residue modulo a large integer $a$ puts successive frequencies
+in each coordinate a factor $2^a$ apart, so that we can isolate
+one scale by estimating the two tails.
+
+In complex coordinates the curve is given by
 \[
  h_{j,r}(t)=\sum_{v\equiv j\bmod a}2^{-vp}(e^{ir2^v t}-1),
  \qquad j\in\mathbb Z/a\mathbb Z,\quad 1\le r\le k .
 \]
 With $u=2^v l$ each normalized summand has size at most
 $\min(ku^{1-p},2u^{-p})$. The two geometric tails give convergence
-and bounded normalized increments. Rescale the whole map into the
-stated bound only after choosing $a$.
+and bounded normalized increments. We rescale to the stated bound
+only after choosing $a$.
 
-Suppose separation fails for arbitrarily large $a$. Pass to a
-sequence with a fixed number of terms and fixed signs
-$\epsilon_i$ of sum one. Choose actual increments $(t_i,l_i)$ whose
-signed sum after normalization has norm at most $1/a$. Multiplying
-both parameters by $2^a$ does not change the normalized increment.
-Cut the circle of $\log_2 l_i$ modulo $a$ in a largest gap, of length
-at least $a/k$. Thus $\max l_i/\min l_i\le 2^{a(1-1/k)}$ after
-choosing representatives. Pass to a subsequence on which all
-ratios converge in $[0,\infty]$. Group lengths by finite positive
-limiting ratio.
+If separation fails for arbitrarily large $a$, there is a sequence
+along which the number of terms and the signs $\epsilon_i$ of sum
+one are fixed. By the definition of the closure we can find actual
+increments $(t_i,l_i)$ whose signed sum after normalization has
+norm at most $1/a$. Multiplying both parameters by $2^a$ does not
+change the normalized increment. On the circle of $\log_2 l_i$
+modulo $a$ the largest gap has length at least $a/k$. Cutting there
+gives representatives with $\max l_i/\min l_i\le 2^{a(1-1/k)}$.
+After passage to a subsequence all ratios converge in $[0,\infty]$.
+Two lengths belong to the same class if their ratio has a finite
+positive limit.
 
 For each class choose $v$ so the largest $2^v l_i$ in the class
 lies in $[1/(2k),1/k]$. In the coordinates $j=v\bmod a$ the terms
 at all other indices $v+sa$, $s\ne0$, contribute
 $O_{k,p}(2^{-ap/k}+2^{-a(1-p)/k})$ by the span bound.
-At index $v$ terms outside the class tend to zero. Within it pass
-to limits $2^v l_i\to u_i\in(0,1/k]$ and $e^{i2^v t_i}\to z_i$.
-The real signed measure on the circle
+At index $v$ terms outside the class tend to zero. Within the
+class we may pass to limits $2^v l_i\to u_i\in(0,1/k]$ and
+$e^{i2^v t_i}\to z_i$. Thus the real signed measure on the circle
 \[
        \sum_{i\text{ in the class}}\epsilon_i u_i^{-p}
                  ([z_i e^{iu_i}]-[z_i])
@@ -1952,37 +2175,45 @@ The real signed measure on the circle
 has vanishing moments of orders $1,\ldots,k$, hence also of orders
 $-k,\ldots,0$. It is zero by the Vandermonde determinant, since
 there are at most $2k$ atoms. The positively oriented arcs just
-used have total length at most one. Cut outside them to obtain a
-zero measure on the line with interval lengths $u_i$.
+used have total length at most one. Cutting the circle outside
+these arcs gives a zero measure on the line with interval lengths $u_i$.
 Combining these interval families over all classes gives
 \eqref{eq:relation} with at most $k$ terms, a contradiction.
 \end{proof}
 
 \begin{proof}[Realization in Proposition~\ref{prop:range}]
-Fix $2n-1\le\ell_b$ with $n\ge2$. Take $h,S$ from
-Lemma~\ref{lem:increments} with $k=2n-3$. Add a horizontal plane,
-regarding $S$ as a subset of $V=\mathbb R^d\oplus\mathbb R^2$.
-We prescribe $1<M\le L\le M^{2n-1}$ and put $H=\sqrt{L/M}$, so
-$1\le H\le M^{n-1}$. We want a ratio $MH$ at the vertical axis
-and a ratio at most $1/H$ at a second point for each equivariant
-isomorphism. We allow two choices for this second point so that
-no linear map can avoid both tests.
+Two independent constraints determine the geometry of the example.
+On an extra horizontal plane we force distortion at least $M$ for
+every bilipschitz equivalence. A shear will attain this bound.
+For equivariant isomorphisms we force the lower bound $L$ using
+two widely separated points on a common ray in the horizontal
+profile coordinates. Linearity ties the positions of their preimages
+to one another.
+
+Suppose $2n-1\le\ell_b$ with $n\ge2$. For $k=2n-3$ let $h,S$ be
+as in Lemma~\ref{lem:increments}, with $S$ in the first summand of
+$V=\mathbb R^d\oplus\mathbb R^2$. Given $1<M\le L\le M^{2n-1}$,
+write $H=\sqrt{L/M}$, so $1\le H\le M^{n-1}$. Since $L=MH^2$,
+a ratio of gauges $MH$ on the vertical axis and a ratio at most
+$1/H$ at one of the two test points will suffice after normalization.
 
 \smallskip\noindent\emph{Propagation of the bounds.}
-Using Minkowski sums, write $C_j=j(S-S)$ for the sum of $j$
-copies of $S-S$, with $C_0=\{0\}$. For two distant points
-$Y=\{y_1,y_2\}$ to be chosen, put
+Wherever one profile takes the value one, the shear bounds the
+other profile on a whole set of translates.
+A forward step adds an element of $S$, and a reverse step subtracts
+one. Thus after $j$ pairs the possible shifts form the Minkowski
+sum $C_j=j(S-S)$ of $j$ copies of $S-S$, with $C_0=\{0\}$.
+For the two distant points $Y=\{y_1,y_2\}$ to be chosen, let
 \[
  \begin{aligned}
  U_j&=C_j\cup(Y-S+C_j) &&(0\le j\le n-2),\\
  E_0&=Y,\qquad E_{j+1}=U_j+S &&(0\le j\le n-2).
  \end{aligned}
 \]
-Here $Y-S=Y+(-S)$. At $U_0$ in the source and $E_0$ in the target
-we want the value one. Each forward step adds a member of $S$ and
-costs a factor $M$. Each reverse step subtracts a member of $S$
-and costs a factor one. Indeed $E_j-S\subset U_j$ for $j\le n-2$.
-For $D>0$ define continuous profiles
+Here $Y-S=Y+(-S)$. We prescribe the value one on $U_0$ in the
+source and $E_0$ in the target. A forward step allows an increase
+by a factor $M$, and a reverse step allows no increase.
+For $D>0$ this leads to the continuous profiles
 \[
  \begin{aligned}
  f(u)&=\min\{H,\ \min_{0\le j\le n-2}(M^j+D\operatorname{dist}(u,U_j))\},\\
@@ -1993,7 +2224,10 @@ The inclusions give
 \begin{equation}\label{eq:propagate}
            f(u)\le g(u+v)\le M f(u)\qquad(v\in S).
 \end{equation}
-For the last target level use $M^{n-1}\ge H$.
+Indeed, $U_j+S=E_{j+1}$ and $E_j-S\subset U_j$ for $j\le n-2$,
+so the respective distances to these sets can only decrease
+under the corresponding translations by $v$ and $-v$.
+At the last target level $M^{n-1}\ge H$ suffices.
 
 By separation, $C_{n-2}-S$ misses zero. Let its distance from zero
 be $d_*>0$. Choose $y_1,y_2$ on the same ray with lengths $R_1,R_2$
@@ -2015,20 +2249,24 @@ Indeed the $C_j$ increase with $j$, and we may take
 $H/D<\min(1,d_*/2)$.
 
 \smallskip\noindent\emph{The gauges.}
-Choose $0<q<2$ with $2^{1/q-1/2}=M$ and use the gauge
+On the extra plane the ratio between the lengths of a diagonal
+and a side of the unit square will give the obstruction to small
+distortion. For $0<q<2$ determined by $2^{1/q-1/2}=M$ we use
 $\|z\|_q=(|z_1|^q+|z_2|^q)^{1/q}$ even when $q<1$.
 Write $X=(x,z)\in V$ and let $t\in\mathbb R$ have weight $b$.
 For $t\ne0$ put $R=|t|^p$, $u=\operatorname{sgn}(t)X/(\eta R)$.
-Use
+Our gauges are
 \[
  \begin{aligned}
  \rho(X,t)&=\max\{\|X\|_2,R f(u)\},\\
  \rho'(X,t)&=\max\{\|X\|_2+\eta R,\|z\|_q,R g(u)\}.
  \end{aligned}
 \]
-At $t=0$ omit the profile terms. These are continuous symmetric
-homogeneous quasidistances by comparison with $\max(\|X\|_2,R)$
-and boundedness of the profiles. Choose $\eta>0$ with
+At $t=0$ the profile terms are omitted. The profiles are bounded
+and the gauges are comparable to $\max(\|X\|_2,R)$, so these are
+continuous symmetric homogeneous quasidistances. The horizontal
+terms must allow for the shear while keeping the target test
+values equal to one. Both requirements hold for $\eta>0$ with
 $1+2\eta\le M$ and $\eta M(R_2+1)\le1$.
 
 Under the shear $(x,z,t)\mapsto(x+\eta h(t),z,t)$ each displacement
@@ -2046,23 +2284,31 @@ vectors $e_1,e_2$ the parallelogram law gives
  \le \frac12\sum_{\pm}\|A^{-1}(e_1\pm e_2)\|_2^2
  =\sum_{i=1}^2\|A^{-1}e_i\|_2^2\le\frac{2}{\alpha^2}.
 \]
-This proves $\beta/\alpha\ge M$.
+Thus $\beta/\alpha\ge M$, proving optimality of the shear.
 
-The identity has bounds $1/H,MH$, by the profile caps and
-$1+\eta\le M$. Normalize an equivariant isomorphism by a target
-dilation and, if necessary, negation to write it as $(X,t)\mapsto
-(PX,t)$. At $(0,1)$ its ratio of gauges is $MH$. The target points
-$(\eta y_i,1)$ have gauge one, and their preimages have gauge at
-least one. If the distortion were below $L=MH^2$, every ratio
+It remains to test the equivariant maps. The identity has bounds
+$1/H,MH$ by the profile caps and $1+\eta\le M$, hence distortion
+at most $MH^2=L$. A target dilation and, if necessary, negation
+put any equivariant isomorphism in the form $(X,t)\mapsto(PX,t)$
+without changing its distortion. At $(0,1)$ its ratio of gauges
+is $MH$. The target points $(\eta y_i,1)$ have gauge one, and
+their preimages have gauge at least one. If the distortion were
+below $L=MH^2$, every ratio
 would therefore lie strictly between $1/H$ and $L$. On horizontal
 vectors this implies $\|P\|\le L$ and $\|P^{-1}\|\le MH\le L$ in
 Euclidean norm. Both $u_i=P^{-1}y_i$ must satisfy $f(u_i)<H$.
-Since $R_i/L\le\|u_i\|\le LR_i$, the choices of $R_1,R_2$ leave
+The bounds $R_i/L\le\|u_i\|\le LR_i$ and the choices of $R_1,R_2$ leave
 only the annulus in \eqref{eq:annulus} about $y_i$ itself.
-But $\|u_2-y_2\|=(R_2/R_1)\|u_1-y_1\|$, which excludes simultaneous
-membership. This proves the lower bound $L$. The group depends
-only on $n,b$.
+Since $y_1,y_2$ lie on a common ray,
+$\|u_2-y_2\|=(R_2/R_1)\|u_1-y_1\|$. The lower bound $d_*/2$ in
+the first annulus would therefore put $u_2$ at distance greater
+than $k+2$ from $y_2$. This proves the lower bound $L$. The group
+depends only on $n,b$.
 \end{proof}
+
+The length of a shortest relation in \eqref{eq:relation} depends
+on $b$. Concavity excludes short relations near $b=1$, while for
+prime powers there is an arithmetic obstruction at every length.
 
 \begin{proposition}\label{prop:arithmetic}
 We have $\ell_b\ge5$ for all $b>1$, with equality when $3^{1/b}=2$.
@@ -2075,27 +2321,32 @@ finite pair $1<M\le L$ if the dimension may vary.
 \begin{proof}
 One interval cannot give zero. In a relation on $2r+1$ intervals
 every endpoint occurs at least twice, so there are at most $2r+1$
-distinct endpoints. Assign the first endpoint value zero and replace
-each successive gap of length $d$ by a rise of $d^p$. The rise on
-each interval divided by its length to the power $p$ is between
-one and $(2r)^{1-p}$ by concavity. Integrating these values against
-the zero measure in \eqref{eq:relation} gives
+distinct endpoints. We test the relation against the function on
+these endpoints which is zero at the first and rises by $d^p$
+across each successive gap of length $d$. Each interval spans at
+most $2r$ gaps. By concavity the rise across it divided by its
+length to the power $p$ is between one and $(2r)^{1-p}$. Integrating
+the function against the zero measure in \eqref{eq:relation} gives
 $r+1\le r(2r)^{1-p}$. This excludes $r=1$ for every $p>0$ and
 each fixed $r$ for $p$ sufficiently close to one. Conversely, if
 $(r+1)^p=r$ for an integer $r\ge2$, take $r+1$ consecutive unit
 intervals and subtract $r$ copies of their union. This gives
 $\ell_b\le 2r+1$, in particular equality for $r=2$.
 
-Let $b=q^a$ as above. Write $d_i=t_i-s_i$ and
-$w_i=d_i^{-1/b}$. In residue characteristic $q$ the $b$th power
-is additive, and $w_i^b d_i=1$. To reduce this identity without
-losing terms with denominators, we separate the lengths by valuation.
+Suppose now that $b=q^a$ as above and that a relation exists.
+Write $d_i=t_i-s_i$ and $w_i=d_i^{-1/b}$. In characteristic $q$
+the $b$th power is additive. The identity $w_i^b d_i=1$ suggests
+raising the endpoint equations to this power and pairing them with
+the endpoint coordinates to recover the sign sum. Denominators
+prevent a direct reduction, so we separate the lengths by valuation.
 
 In the field generated over $\mathbb Q$ by the endpoints and weights,
-take a valuation ring $\mathcal O$ dominating $\mathbb Z_{(q)}$,
-with maximal ideal $\mathfrak m$. For completeness, take a maximal
-local subring dominating $\mathbb Z_{(q)}$ under domination, using
-unions of chains. If $x\ne0$ is outside it, then
+let $\mathcal O$ be a valuation ring dominating $\mathbb Z_{(q)}$,
+with maximal ideal $\mathfrak m$. To see that such a ring exists,
+order the local subrings dominating $\mathbb Z_{(q)}$ by domination.
+Unions of chains give upper bounds, so there is a maximal member
+$\mathcal O$, with maximal ideal $\mathfrak m$.
+If $x\ne0$ is outside it, then
 $\mathfrak m\mathcal O[x]=\mathcal O[x]$, since otherwise one
 could localize at a maximal ideal containing this extended ideal.
 Writing $1=\sum_{j=0}^h c_jx^j$ with $c_j\in\mathfrak m$ shows
@@ -2104,22 +2355,29 @@ $\mathcal O[x^{-1}]$ is a finite module, and its extended ideal
 is proper by Nakayama's lemma. The same localization argument
 forces $x^{-1}\in\mathcal O$.
 
-Group the intervals by equality of $d_i\mathcal O$. Fix a class
-with representative $d,w$ and identify endpoints differing by
-an element of $d\mathfrak m$. Sum the coefficient equations in
-\eqref{eq:relation} at each resulting vertex. Terms with
-$d_i/d\in\mathfrak m$ cancel internally. Divide by $w$ and reduce
-modulo $\mathfrak m$. Terms with $d_i/d\notin\mathcal O$ disappear,
-since $(w_i/w)^b=d/d_i\in\mathfrak m$. Only the chosen class
-remains, with signed coefficients $\epsilon_i w_i/w$ in the residue
-field.
+The classes of lengths are given by equality of $d_i\mathcal O$.
+For a class with representative $d,w$, the terms with
+$d_i/d\in\mathfrak m$ cancel upon identification of endpoints,
+whereas those with $d_i/d\notin\mathcal O$ vanish upon reduction
+of the normalized coefficients. On the surviving class the
+$a$-fold Frobenius sends $w_i/w$ to the reciprocal of $d_i/d$.
 
-Raise the vertex equations to the $b$th power. In each connected
-component of the remaining graph choose a base endpoint $x_0$.
-Label the vertex of $x$ by the residue of $(x-x_0)/d$, well defined
-since edges have length in $d\mathcal O$ and identified endpoints
-differ by $d\mathfrak m$. Multiply the equations by these labels
-and sum. The result in the residue field is
+Indeed, we identify endpoints which differ by an element of
+$d\mathfrak m$ and sum their coefficient equations in
+\eqref{eq:relation}. Both ends of each interval with
+$d_i/d\in\mathfrak m$ then cancel. The remaining coefficients lie
+in $\mathcal O$ after division by $w$. For $d_i/d\notin\mathcal O$
+we have $(w_i/w)^b=d/d_i\in\mathfrak m$, so $w_i/w$ has zero
+residue. The vertex equations modulo $\mathfrak m$ thus involve
+only the chosen class, with signed coefficients $\epsilon_i w_i/w$.
+
+We raise these equations to the $b$th power. In each connected
+component of the remaining graph, a base endpoint $x_0$ gives
+the vertex of $x$ the label $(x-x_0)/d$ in the residue field.
+This is well defined since edges have length in $d\mathcal O$
+and identified endpoints differ by $d\mathfrak m$. The labels at
+the two ends of interval $i$ differ by $d_i/d$. Multiplying the
+equations by the labels and summing therefore gives
 \[
       0=\sum_{i\text{ in the class}}
              \epsilon_i (w_i/w)^b d_i/d
@@ -2129,11 +2387,17 @@ Thus the sign sum of every class is divisible by $q$, contradicting
 \eqref{eq:relation}.
 \end{proof}
 
-\subsection{Bounds in fixed dimension and with controlled quasi-triangle constants}
+\subsection{Fixed dimension and bounded quasi-triangle constants}
 
-The dependence on dimension in Proposition~\ref{prop:range} is
-essential. Even if no interval identity holds for every curve, a
-given curve in finite dimension has cancellations of bounded length.
+An identity in \eqref{eq:relation} cancels the normalized increments
+of \emph{every} curve. For the particular H\"older curve arising
+from a shear, its finite-dimensional range gives cancellations
+even when $\ell_b=\infty$. This explains the role of varying
+dimension in Proposition~\ref{prop:range}. We first bound $L$
+in terms of $M$ and the dimension of the horizontal center.
+For abelian groups with fixed weights we then bound the ratio
+independently of the multiplicities by controlling the
+quasi-triangle constants.
 
 \begin{proposition}\label{prop:dimension}
 For homogeneous quasidistances with diagonalizable dilations of
@@ -2143,19 +2407,22 @@ nonabelian groups.
 \end{proposition}
 
 \begin{proof}
-We first give a convexity observation. Let $S$ be the nonempty
-compact closure of a path connected set $S_0$ and suppose
-$S-S$ spans a space of dimension $d$. Then
+To cancel a single increment in the alternating comparison we
+must express it as a sum of differences of increments, each with
+coefficient one. Path connectedness lets us pass from a convex
+hull to such a sum. More precisely, let $S$ be the nonempty
+compact closure of a path connected set $S_0$ and suppose $S-S$
+spans a space of dimension $d$. Then
 \[
       K=\operatorname{conv}(S-S)\ \subset\
         \underbrace{(S-S)+\cdots+(S-S)}_{d\ {\rm summands}} .
 \]
-The zero-dimensional case is immediate. Work in the span, and
-approximate $K$ from inside by a polytope $P$ with vertices in
-$S_0-S_0$ containing $(1-\varepsilon)K$, where $0<\varepsilon<1/d$.
-This is possible by taking a finite net, since $K$ contains a ball
-about zero. Triangulate the boundary using only its vertices and
-cone to zero. For each vertex $v=a-b$ choose a path $\gamma_v$
+The zero-dimensional case is immediate. In the span of $S-S$,
+the set $K$ contains a ball about zero. Thus for $0<\varepsilon<1/d$
+the convex hull $P$ of a sufficiently fine finite net in $S_0-S_0$
+lies in $K$ and contains $(1-\varepsilon)K$. A triangulation of
+$\partial P$ using only its vertices extends to $P$ by coning to
+zero. For each vertex $v=a-b$ choose a path $\gamma_v$
 from zero to $v$ in $S_0-b$, parametrized on $[0,1]$ and constant
 at $v$ from $1/d$ onwards. With $\lambda_v$ the piecewise linear
 barycentric coordinates for the boundary vertices, put
@@ -2169,47 +2436,54 @@ $a-b\in S_0-b$ and $\xi(a-s)\le1$ for $s\in S_0$, its whole
 path satisfies $\xi(\gamma_v)\ge-\varepsilon$. At least one
 coordinate is at least $1/d$, so $\xi(F(x))\ge1-d\varepsilon$.
 
-For $y$ interior to $(1-d\varepsilon)K$, apply Brouwer's theorem to
-$x\mapsto\operatorname{proj}_P(x+y-F(x))$ using nearest point
-projection. At a fixed point, if $y-F(x)\ne0$, this vector defines
+This boundary estimate forces the image of $F$ to contain the
+interior of $(1-d\varepsilon)K$. Indeed, for $y$ in that interior,
+Brouwer's theorem gives a fixed point of
+$x\mapsto\operatorname{proj}_P(x+y-F(x))$, where the projection
+is by nearest points. If $y-F(x)\ne0$ there, this vector defines
 a supporting functional at $x$ with $\xi(y)>\xi(F(x))$, a
 contradiction after normalization. Thus $y=F(x)$. Compactness of
 the sum and $\varepsilon\downarrow0$ prove the inclusion.
 
-Use \eqref{eq:normal} with bounds $1,M$. For each fixed $w=u+t$
-let $S_0$ consist of the normalized increments of $s\mapsto h(st)$
-over all positive lengths. It is path connected and bounded.
-Its closed convex hull contains zero, since the average over $j$
-consecutive unit increments is $O(j^{p-1})$ with $p=1/b$.
-Thus $S=\overline{S_0}\subset K$ and the inclusion just proved
-expresses any one increment as a sum of at most $d_0$ differences.
-For each $v\in S$ we have
+Returning to \eqref{eq:normal} with bounds $1,M$, for fixed
+$w=u+t$ let $S_0$ consist of the normalized increments of
+$s\mapsto h(st)$ over all positive lengths. This is a bounded,
+path connected set. Its closed convex hull contains zero, since
+the average over $j$ consecutive unit increments is $O(j^{p-1})$
+with $p=1/b$. Hence $S=\overline{S_0}\subset K$, by subtracting
+zero from each point of $S$. As $S-S$ lies in $Z$, the inclusion
+just proved expresses any one increment as a sum of at most $d_0$
+differences. For each $v\in S$ we have
 \[
       \rho(x,w)\le\rho'(Ax+v,B_0w)\le M\rho(x,w)
 \]
 by testing as in Proposition~\ref{prop:range} and taking limits.
 The starting points are central and the shifts lie in $Z$.
-Cancel the chosen increment by the differences using the same
-alternating comparison. This gives bounds $M^{-d_0},M^{d_0+1}$
-for the same linear part at every $w$, proving the claim.
+Each difference now supplies a pair of opposite steps in the
+alternating comparison. Cancelling the chosen increment in this
+way gives bounds $M^{-d_0},M^{d_0+1}$ for the same linear part
+at every $w$, proving the claim.
 \end{proof}
 
-For comparison, on an abelian group with diagonalizable $D$ the
-ratio in Proposition~\ref{prop:loss} is bounded in terms of the
-set $W$ of distinct weights and a common constant $K\ge1$ in
-$\rho(u+v)\le K(\rho(u)+\rho(v))$ for the two gauges. The bound is
-independent of all multiplicities.
+\paragraph{Bounds independent of multiplicities.}
+On an abelian group with diagonalizable $D$, projections onto
+weight spaces give a different estimate. The distortion ratio
+$\mathcal R$ admits a bound depending only on the set $\Lambda$
+of distinct weights and a common constant $K\ge1$ in
+$\rho(u+v)\le K(\rho(u)+\rho(v))$ for the two gauges, independently
+of all multiplicities.
 
-Indeed, writing $\pi_a$ for projection onto $V_a$, we have
+Indeed, each factor in the following product kills one of the other
+weight spaces. Writing $\pi_a$ for projection onto $V_a$, we have
 \[
- \prod_{b\in W\setminus\{a\}}(\delta_{2^{1/b}}-2\mathrm{Id})
- =\left(\prod_{b\in W\setminus\{a\}}(2^{a/b}-2)\right)\pi_a.
+ \prod_{b\in \Lambda\setminus\{a\}}(\delta_{2^{1/b}}-2\mathrm{Id})
+ =\left(\prod_{b\in \Lambda\setminus\{a\}}(2^{a/b}-2)\right)\pi_a.
 \]
 Each factor on the left costs at most $K(2^{1/b}+2K)$ in either
 gauge. Scalar multiplication on $V_a$ by $s$ costs $|s|^{1/a}$.
 Thus $\rho(\pi_a v)\le P_a\rho(v)$ where
 \[
- P_a=\prod_{b\in W\setminus\{a\}}
+ P_a=\prod_{b\in \Lambda\setminus\{a\}}
  \frac{K(2^{1/b}+2K)}{|2^{a/b}-2|^{1/a}}.
 \]
 
@@ -2217,12 +2491,12 @@ Let $F$ fix zero and have bounds $\alpha,\beta$. It takes cosets
 of $V_{\le a}=\bigoplus_{b\le a}V_b$ onto such cosets. In fact,
 along a line of weight $b\le a$, increments in a component of
 weight $c>a$ are $O(|t|^{c/b})$ in Euclidean norm, by homogeneity
-and compactness. Subdivision gives constancy. Use the inverse for
-the reverse inclusion. The same holds for $V_{<a}$. On
-$V_{\le a}/V_{<a}$ use the quotient gauges obtained by taking
-infima over $V_{<a}$. These are continuous and proper by compactness
-of bounded sublevel sets, and the induced bijection has the same
-two bounds by taking infima over both cosets. On this single weight
+and compactness. Subdivision gives constancy, and the same argument
+for the inverse gives the reverse inclusion. This also holds for
+$V_{<a}$. On $V_{\le a}/V_{<a}$ the quotient gauges are obtained
+by taking infima over $V_{<a}$. They are continuous and proper by
+compactness of bounded sublevel sets, and the induced bijection
+has the same two bounds by taking infima over both cosets. On this single weight
 space Corollary~\ref{cor:first} gives a linear map $A_a$ with both
 bounds even without convexity, since the tangent limit there is
 on the entire space.
@@ -2247,9 +2521,10 @@ and target gauge $\rho'$,
  \le P_a\beta\rho(v).
 \]
 Summing and applying the same argument to the inverse bounds the
-ratio by the square of $K^{|W|-1}\sum_{a\in W} P_a$. In particular, true
+ratio by the square of $K^{|\Lambda|-1}\sum_{a\in \Lambda} P_a$. In particular, true
 distances with fixed weights have a uniform bound in this setting.
 
+\paragraph{A uniform bound for two-weight distances.}
 For distances of weights $1,b$ with $b>1$, the uniform bound
 $\mathcal R\le9$ holds for diagonalizable dilations even on
 nonabelian groups. In the notation
@@ -2300,7 +2575,8 @@ by bilinearity. The shear comparisons and the step-six tests of the
 fiber rules, conjugation, \eqref{eq:29}, \eqref{eq:30} in both
 directions and \eqref{eq:32} are finite samples. The program also
 tests the radial profiles of Propositions~\ref{prop:loss}
-and~\ref{prop:metric} on 408 normalized triples $(s,s',q)$ and the
+and~\ref{prop:metric} at 408 parameter choices, with 136 choices of
+$(s,s',q)$ for each of three values of $\gamma$. It tests the
 recursion in Proposition~\ref{prop:range} on finite sets of shifts.
 The program does not establish tracking, measure differentiation,
 convergence of rescalings, the right-period lemma, the limiting

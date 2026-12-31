@@ -54,7 +54,7 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 -IB -W error 
 | Jordan blocks and heights | Two kernel filtrations, unipotent exponentials and logarithms, and six heights with time factor $3/2$. |
 | Bracket pencils | 192 basis commutators, three degree-eight determinants at nine finite parameters and at infinity, cross-ratio orbits and a change of basis on 64 mixed pairs. |
 | Singular shear | 384 paired comparisons at the singular slice, including both signs and nonzero central error. |
-| Step-six group | 49 endpoint pairs with four translates, both fiber identities on generators, adjoint transport, forward and inverse log displacements, finite averages and three conjugations of shrinking inputs. |
+| Step-six group | 49 endpoint pairs with four translates, both fiber identities for the selected elements corresponding to $A$ and $B$, adjoint transport, forward and inverse log displacements, finite averages and three conjugations of shrinking inputs. |
 | Distortion profiles | 408 radial samples and 1,058 comparisons in five finite shift models, two remote test points and one five-interval identity. |
 
 The determinant tests prove polynomial identities for the three examples by the degree bound. The basis comparisons extend by bilinearity. The other tests are finite checks. The classification, the construction of separated increments, the triangle inequalities and the optimality statements are proved analytically in the paper.

@@ -3,7 +3,7 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-29",
-  "version": "1.1.2",
+  "version": "1.1.3",
   "creators": [
     {
       "name": "Peng, Qian",
@@ -14,7 +14,7 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "Two purely real Heintze groups are quasi-isometric if and only if they are isomorphic. A single isomorphism of the nilpotent Lie algebras intertwines the expanding derivations up to a positive change of speed, including their nilpotent parts. On the parabolic boundaries an equivariant isomorphism retains both Lipschitz bounds under a convexity condition on connected components of sections of the logarithmic balls. Applications include the internal classification of focal hyperbolic locally compact groups and a classification of nonunimodular horospherical products with purely real factors. The Stage-1 Lean 4 formalization derives the intertwiner from a boundary homeomorphism satisfying a power comparison in exponential coordinates and proves the interval arithmetic used in the distortion bounds.",
+  "description": "Two purely real Heintze groups are quasi-isometric if and only if they are isomorphic. A single isomorphism of the nilpotent Lie algebras intertwines the expanding derivations up to a positive change of speed, including their nilpotent parts. On the parabolic boundaries an equivariant isomorphism retains both Lipschitz bounds under a convexity condition on connected components of sections of the logarithmic balls. Applications include the internal classification of focal hyperbolic locally compact groups and a classification of nonunimodular horospherical products with purely real factors. This revision identifies the exact obstruction to preserving both bounds for all homogeneous distances or quasidistances under diagonalizable dilations with two weights. On abelian groups, identities among normalized interval increments give the sharp comparison of optimal distortions at each fixed weight ratio as dimension varies. For the weights 1 and 2 every finite pair (M, L) with 1 < M ≤ L occurs for homogeneous quasidistances. The Stage-1 Lean 4 formalization derives the intertwiner from a boundary homeomorphism satisfying a power comparison in exponential coordinates and proves the interval arithmetic used in the distortion bounds.",
   "license": "cc-by-4.0",
   "access_right": "open",
   "language": "eng",
